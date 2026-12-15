@@ -1,0 +1,44 @@
+/* Starlight mapped to the Foundations brand layer (Kumo web tokens). */
+:root {
+  --sl-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --sl-font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* dark */
+  --sl-color-accent-low: rgb(81 162 255 / 0.16);
+  --sl-color-accent: #51a2ff;
+  --sl-color-accent-high: #cfe2ff;
+  --sl-color-white: #fcfcfc;
+  --sl-color-gray-1: #ebebeb;
+  --sl-color-gray-2: #c7c7c7;
+  --sl-color-gray-3: #a1a1a1;
+  --sl-color-gray-4: #6b6b6b;
+  --sl-color-gray-5: #3a3a3a;
+  --sl-color-gray-6: #1a1a1a;
+  --sl-color-black: #0b0b0b;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ebeffe;
+  --sl-color-accent: #365ff5;
+  --sl-color-accent-high: #193cb8;
+  --sl-color-white: #0a0a0a;
+  --sl-color-gray-1: #171717;
+  --sl-color-gray-2: #404040;
+  --sl-color-gray-3: #737373;
+  --sl-color-gray-4: #a3a3a3;
+  --sl-color-gray-5: #e5e5e5;
+  --sl-color-gray-6: #f3f3f3;
+  --sl-color-gray-7: #fbfbfb;
+  --sl-color-black: #ffffff;
+}
+.site-title img { width: 24px; height: 24px; }
+:root[data-theme='dark'] .site-title img { filter: invert(1); }
+.sl-markdown-content :is(h1, h2, h3) { letter-spacing: -0.01em; }
+:root[lang='zh-CN'] .sl-markdown-content :is(h1, h2) { line-height: 1.18; }
+.sl-markdown-content table { font-variant-numeric: tabular-nums; }
+/* Foundations: the current sidebar item gets a neutral tint and keeps the text colour. */
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover,
+nav.sidebar a[aria-current='page']:focus {
+  background-color: color-mix(in srgb, var(--sl-color-white) 9%, transparent);
+  color: var(--sl-color-white);
+  font-weight: 600;
+}

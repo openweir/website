@@ -1,0 +1,87 @@
+---
+// A product page in the Foundations brand layer: the product shot up top,
+// then each group of features as a heading and a grid of cards, some with a real screen.
+import type { Product } from '../i18n/products';
+import { base, type Lang } from '../i18n/site';
+import Icon from './Icon.astro';
+import Quote from './Quote.astro';
+
+export interface Figure { src: string; alt: string; width: number; height: number }
+interface Props { lang: Lang; product: Product; figures?: Record<string, Figure> }
+const { lang, product, figures = {} } = Astro.props;
+const b = base(lang);
+const zh = lang === 'zh-CN';
+---
+<section class="p-hero">
+  <div class="p-wash" aria-hidden="true"></div>
+  <div class="shell p-grid">
+    <div class="p-copy">
+      <h1 class="h1" data-reveal>{product.h1[0]}<br />{product.h1[1]}</h1>
+      <p class="lead" data-reveal style="--i:1">{product.lead}</p>
+      <div class="actions" data-reveal style="--i:2">
+        <a class="btn btn-primary btn-lg" href={`${b}/pricing/`}>{zh ? '查看价格' : 'See pricing'}</a>
+        <a class="btn btn-secondary btn-lg" href="#quote">{zh ? '联系购买' : 'Contact sales'}</a>
+      </div>
+      <nav class="toc" aria-label={zh ? '本页内容' : 'On this page'} data-reveal style="--i:3">
+        {product.chapters.map((c) => <a href={`#${c.id}`}>{c.heading}</a>)}
+      </nav>
+    </div>
+    <div class="p-visual" data-reveal style="--i:2"><slot /></div>
+  </div>
+</section>
+
+{product.chapters.map((c) => {
+  const fig = figures[c.id];
+  return (
+    <section id={c.id} class="section ruled chapter" aria-labelledby={`${c.id}-h`}>
+      <div class="shell">
+        <div class={`ch-head ${fig ? 'with-fig' : ''}`}>
+          <div class="ch-copy">
+            <h2 id={`${c.id}-h`} class="h2" data-reveal>{c.heading}</h2>
+            <p class="lead" data-reveal style="--i:1">{c.lead}</p>
+          </div>
+          {fig && <figure class="frame" data-reveal style="--i:1"><img src={fig.src} alt={fig.alt} width={fig.width} height={fig.height} loading="lazy" decoding="async" /></figure>}
+        </div>
+        <ul class="cards">
+          {c.items.map((it, j) => (
+            <li class="card item" data-reveal style={`--i:${j % 3}`}>
+              <span class="tick"><Icon name="check" /></span>
+              <h3 class="h3">{it.title}</h3>
+              <p class="muted">{it.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+})}
+
+<section id="quote" class="section" aria-labelledby="quote-h">
+  <div class="shell"><div class="card closing"><Quote lang={lang} /></div></div>
+</section>
+
+<style>
+  .p-hero { position: relative; overflow: hidden; margin-top: -72px; padding-top: 72px; }
+  .p-wash { position: absolute; inset: 0 0 auto; height: 800px; background: radial-gradient(ellipse 70% 70% at 70% 0%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%); pointer-events: none; }
+  .p-grid { position: relative; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 4vw, 64px); align-items: center; padding-block: clamp(48px, 6vw, 96px); }
+  .p-copy { display: grid; gap: 22px; justify-items: start; }
+  .p-copy .h1 { font-size: clamp(36px, 4.2vw, 56px); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc a { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--base); color: var(--text); font-size: 13px; text-decoration: none; }
+  .toc a:hover { border-color: var(--edge); color: var(--strong); }
+  .ch-head { display: grid; gap: 32px; }
+  .ch-head.with-fig { grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(32px, 5vw, 72px); }
+  .ch-copy { display: grid; gap: 14px; align-content: start; }
+  .frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--base); }
+  .frame img { width: 100%; height: auto; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .cards:has(> li:nth-child(4):last-child), .cards:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
+  .item { display: grid; gap: 8px; align-content: start; padding: 20px; }
+  .tick { display: grid; place-items: center; width: 24px; height: 24px; margin-bottom: 4px; border-radius: 6px; background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); }
+  .tick :global(svg) { width: 15px; height: 15px; }
+  .closing { background: var(--elevated); }
+  @media (max-width: 900px) {
+    .p-grid, .ch-head.with-fig, .cards { grid-template-columns: 1fr; }
+  }
+</style>

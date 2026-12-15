@@ -1,0 +1,16 @@
+---
+// A screenshot from the design boards; light and dark versions follow the page's mode.
+interface Props { name: 'mac' | 'ios'; alt: string; width: number; height: number; eager?: boolean }
+const { name, alt, width, height, eager = false } = Astro.props;
+---
+<span class={`shot shot-${name}`}>
+  <img class="s-light" src={`/shots/${name}-light.webp`} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="s-dark" src={`/shots/${name}-dark.webp`} alt="" aria-hidden="true" width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</span>
+<style>
+  .shot { display: block; position: relative; }
+  .shot img { width: 100%; height: auto; }
+  .shot-mac img { border-radius: 1.5% / 2.3%; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -30px var(--shadow-drop); }
+  .shot-ios img { border-radius: 14% / 6.5%; box-shadow: 0 0 0 1px var(--line), 0 30px 70px -30px var(--shadow-drop); }
+  :global([data-mode='light']) .s-dark, :global([data-mode='dark']) .s-light { display: none; }
+</style>

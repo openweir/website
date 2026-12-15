@@ -1,0 +1,26 @@
+---
+// FAQ: every question with its answer written out, nothing to open.
+import { dict, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang].faq;
+const zh = lang === 'zh-CN';
+---
+<div class="faq">
+  <p class="eyebrow">{zh ? '常见问题' : 'FAQ'}</p>
+  <h2 id="faq-h" class="h2">{t.heading}</h2>
+  <dl class="faq-list">
+    {t.items.map((item, i) => (
+      <div class="faq-item" data-reveal style={`--i:${i % 2}`}>
+        <dt class="h3">{item.q}</dt>
+        <dd class="muted">{item.a}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+<style>
+  .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 36px; }
+  .faq-item { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--hairline); }
+  .faq-item dd { max-width: 60ch; }
+  @media (max-width: 900px) { .faq-list { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,23 @@
+---
+// Closing call to action: fixed text and a mailto link. The site has no backend.
+import { dict, SALES, type Lang } from '../i18n/site';
+interface Props { lang: Lang; headingLevel?: 'h1' | 'h2' }
+const { lang, headingLevel = 'h2' } = Astro.props;
+const t = dict[lang].cta;
+const H = headingLevel;
+const zh = lang === 'zh-CN';
+const href = `mailto:${SALES}?subject=${encodeURIComponent(t.subject)}`;
+---
+<div class="quote">
+  <H id="quote-h" class="h2" data-reveal>{t.heading}</H>
+  <p class="lead" data-reveal style="--i:1">{zh ? '告诉我们服务名称和大致的用户规模，我们在一个工作日内回复报价。' : 'Tell us your service name and roughly how many users you have. We reply with a quote within one business day.'}</p>
+  <div class="actions" data-reveal style="--i:2">
+    <a class="btn btn-primary btn-lg" href={href}>{zh ? '写信给销售' : 'Email sales'}</a>
+    <span class="muted">{SALES}</span>
+  </div>
+</div>
+<style>
+  .quote { position: relative; display: grid; justify-items: center; gap: 16px; padding: clamp(48px, 7vw, 88px) 24px; text-align: center; }
+  .quote .lead { text-align: center; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; }
+</style>

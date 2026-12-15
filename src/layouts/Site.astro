@@ -1,0 +1,148 @@
+---
+import '../styles/site.css';
+import { dict, base, other, SALES, SUPPORT, type Lang } from '../i18n/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path after the language prefix, e.g. '/products/panel/'. */
+  path: string;
+}
+const { lang, title, description, path } = Astro.props;
+const t = dict[lang];
+const b = base(lang);
+const alt = other(lang);
+const altHref = `${base(alt)}${path}`;
+const canonical = new URL(`${b}${path}`, Astro.site).href;
+const hrefEn = new URL(path, Astro.site).href;
+const hrefZh = new URL(`/zh-CN${path}`, Astro.site).href;
+const logo = 'M15.56 54.92L15.56 34.01Q15.56 32.042 17.036 30.566L30.566 17.036Q32.042 15.56 34.01 15.56L65.99 15.56Q67.958 15.56 69.434 17.036L83.456 31.058Q85.178 32.78 82.718 32.78L62.054 32.78Q59.348 32.78 57.134 34.871L39.176 52.829Q37.085 54.92 34.256 54.92ZM84.44 45.08L84.44 65.99Q84.44 67.958 82.964 69.434L69.434 82.964Q67.958 84.44 65.99 84.44L34.01 84.44Q32.042 84.44 30.566 82.964L16.544 68.942Q14.822 67.22 17.282 67.22L37.946 67.22Q40.652 67.22 42.866 65.129L60.824 47.171Q62.915 45.08 65.744 45.08Z';
+---
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-US" href={hrefEn} />
+    <link rel="alternate" hreflang="zh-CN" href={hrefZh} />
+    <link rel="alternate" hreflang="x-default" href={hrefEn} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#365ff5" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang.replace('-', '_')} />
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        d.classList.replace('no-js', 'js');
+        let m = null;
+        try { m = localStorage.getItem('openweir-mode'); } catch {}
+        d.dataset.mode = m === 'light' || m === 'dark' ? m : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="vh" href="#main">{lang === 'zh-CN' ? '跳到正文' : 'Skip to content'}</a>
+    <header class="mast" data-bar>
+      <div class="shell mast-in">
+        <a class="wordmark" href={`${b}/`} aria-label="OpenWeir"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={logo} /></svg><span>OpenWeir</span></a>
+        <nav class="nav" aria-label={lang === 'zh-CN' ? '主导航' : 'Main'}>
+          <a href={`${b}/products/panel/`} aria-current={path.startsWith('/products/panel') ? 'page' : undefined}>{t.nav.panel}</a>
+          <a href={`${b}/products/nodes/`} aria-current={path.startsWith('/products/nodes') ? 'page' : undefined}>{t.nav.nodes}</a>
+          <a href={`${b}/products/apps/`} aria-current={path.startsWith('/products/apps') ? 'page' : undefined}>{t.nav.apps}</a>
+          <a href={`${b}/pricing/`} aria-current={path.startsWith('/pricing') ? 'page' : undefined}>{t.nav.pricing}</a>
+          <a href={`${b}/download/`}>{t.nav.download}</a>
+          <a href={`${b}/guide/getting-started/`}>{t.nav.docs}</a>
+        </nav>
+        <div class="tools">
+          <a class="lang-btn hide-s" href={altHref} hreflang={alt} lang={alt}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>{t.switchTo}</a>
+          <button class="icon-btn" type="button" data-mode-toggle aria-label={lang === 'zh-CN' ? '切换深浅色' : 'Switch light or dark'}>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+          <span class="sep hide-s"></span>
+          <a class="btn btn-primary" href={`${b}/pricing/#quote`}>{t.nav.contact}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="foot">
+      <div class="shell">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <a class="wordmark" href={`${b}/`} aria-label="OpenWeir"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={logo} /></svg><span>OpenWeir</span></a>
+            <p class="muted foot-tag">{t.footer.tagline}</p>
+          </div>
+          <div class="foot-cols">
+            <div><h2 class="foot-h">{t.footer.product}</h2><ul>
+              <li><a href={`${b}/products/panel/`}>{t.nav.panel}</a></li>
+              <li><a href={`${b}/products/nodes/`}>{t.nav.nodes}</a></li>
+              <li><a href={`${b}/products/apps/`}>{t.nav.apps}</a></li>
+              <li><a href={`${b}/pricing/`}>{t.nav.pricing}</a></li>
+            </ul></div>
+            <div><h2 class="foot-h">{t.footer.docs}</h2><ul>
+              <li><a href={`${b}/guide/getting-started/`}>{t.nav.guide}</a></li>
+              <li><a href={`${b}/operate/getting-started/`}>{t.nav.operate}</a></li>
+              <li><a href={`${b}/download/`}>{t.nav.download}</a></li>
+            </ul></div>
+            <div><h2 class="foot-h">{t.footer.legal}</h2><ul>
+              <li><a href={`${b}/privacy/`}>{t.nav.privacy}</a></li>
+              <li><a href={`${b}/terms/`}>{t.nav.terms}</a></li>
+              <li><a href={`${b}/support/`}>{t.nav.support}</a></li>
+            </ul></div>
+            <div><h2 class="foot-h">{t.footer.contact}</h2><ul>
+              <li><a href={`mailto:${SALES}`}>{SALES}</a></li>
+              <li><a href={`mailto:${SUPPORT}`}>{SUPPORT}</a></li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="foot-last small muted">
+          <span>{t.footer.copyright}</span>
+          <span><a href={`${b}/privacy/`}>{t.nav.privacy}</a> · <a href={`${b}/terms/`}>{t.nav.terms}</a> · <a href={altHref} hreflang={alt} lang={alt}>{t.switchTo}</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      .foot { margin-top: var(--section); border-top: 1px solid var(--hairline); padding-top: 56px; }
+      .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+      .foot-tag { margin-top: 12px; max-width: 30ch; font-size: 14px; }
+      .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(120px, auto)); gap: 28px 56px; }
+      .foot-h { font-size: 13px; font-weight: 600; color: var(--strong); margin-bottom: 12px; }
+      .foot ul { display: grid; gap: 8px; }
+      .foot ul a { color: var(--subtle); font-size: 14px; text-decoration: none; }
+      .foot ul a:hover { color: var(--strong); }
+      .foot-last { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-block: 20px 28px; border-top: 1px solid var(--hairline); }
+      .foot-last a { color: inherit; text-decoration: none; }
+      .foot-last a:hover { color: var(--strong); }
+      @media (max-width: 760px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+
+    <script>
+      const bar = document.querySelector<HTMLElement>('[data-bar]')!;
+      const onScroll = () => bar.classList.toggle('is-scrolled', scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('[data-reveal], [data-observe]').forEach((el) => io.observe(el));
+
+      document.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
+        const d = document.documentElement;
+        const next = d.dataset.mode === 'dark' ? 'light' : 'dark';
+        d.dataset.mode = next;
+        try { localStorage.setItem('openweir-mode', next); } catch {}
+      });
+    </script>
+  </body>
+</html>

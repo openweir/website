@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import ProductPage from './ProductPage.astro';
+import { products } from '../i18n/products';
+import type { Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = products[lang].nodes;
+const zh = lang === 'zh-CN';
+const figures = {
+  install: { src: '/shots/admin-install.webp', alt: zh ? '新服务器的安装命令，只能用一次，60 分钟内有效' : 'The install command for a new server, usable once within 60 minutes', width: 1440, height: 620 },
+};
+---
+<Site lang={lang} title={p.title} description={p.description} path="/products/nodes/">
+  <ProductPage lang={lang} product={p} figures={figures}>
+    <figure class="hero-frame"><img src="/shots/admin-host-dark.webp" alt={zh ? '管理端里一台运行中的落地主机：版本、在线用户、负载和流量' : 'A running landing server: version, online users, load and traffic'} width="1440" height="720" /></figure>
+  </ProductPage>
+</Site>
+<style>
+  .hero-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--base); }
+  .hero-frame img { width: 100%; height: auto; }
+</style>

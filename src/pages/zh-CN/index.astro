@@ -1,0 +1,7 @@
+---
+import Site from '../../layouts/Site.astro';
+import Home from '../../components/Home.astro';
+import { dict } from '../../i18n/site';
+const t = dict['zh-CN'];
+---
+<Site lang="zh-CN" title={t.meta.home} description={t.meta.homeDesc} path="/"><Home lang="zh-CN" /></Site>

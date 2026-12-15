@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro';
+import ProductPage from './ProductPage.astro';
+import Shot from './Shot.astro';
+import { products } from '../i18n/products';
+import type { Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = products[lang].apps;
+const zh = lang === 'zh-CN';
+const l = zh ? 'zh' : 'en';
+const figures = {
+  router: { src: `/shots/router-home-${l}.webp`, alt: zh ? 'OpenWrt 路由器上的 OpenWeir：已保护，策略组和地图' : 'OpenWeir on an OpenWrt router: protected, with proxy groups and the map', width: 1600, height: 1000 },
+};
+---
+<Site lang={lang} title={p.title} description={p.description} path="/products/apps/">
+  <ProductPage lang={lang} product={p} figures={{ router: figures.router }}>
+    <div class="devices">
+      <div class="d-mac"><Shot name="mac" alt={zh ? 'Mac 上的 OpenWeir 应用' : 'The OpenWeir app on a Mac'} width={1080} height={700} eager /></div>
+      <div class="d-ios"><Shot name="ios" alt={zh ? 'iPhone 上的 OpenWeir 应用' : 'The OpenWeir app on an iPhone'} width={390} height={844} eager /></div>
+    </div>
+  </ProductPage>
+</Site>
+<style>
+  .devices { position: relative; padding: 0 12% 8% 0; }
+  .d-ios { position: absolute; right: 0; bottom: 0; width: 26%; }
+</style>

@@ -1,0 +1,71 @@
+---
+import Site from '../layouts/Site.astro';
+import Faq from './Faq.astro';
+import Quote from './Quote.astro';
+import Icon from './Icon.astro';
+import { dict, base, SALES, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh-CN';
+const t = dict[lang].pricing;
+const b = base(lang);
+const licence = zh
+  ? ['托管面板，用你的域名和品牌', '落地与中转节点程序，节点数不限', '全平台 OpenWeir 应用，包括 OpenWrt 路由器', '持续升级，不用自己部署', '邮件支持']
+  : ['The hosted panel on your domains, in your brand', 'Landing and relay node programs, as many nodes as you need', 'The OpenWeir apps on every platform, OpenWrt routers included', 'Upgrades included, nothing to deploy', 'Support by email'];
+const apps = zh
+  ? ['iOS、iPadOS、macOS、Windows、Linux、Android 和 OpenWrt', '在应用里登录你的服务', '套餐、用量和续费日期一目了然']
+  : ['iOS, iPadOS, macOS, Windows, Linux, Android and OpenWrt', 'Sign in to your service from the app', 'Plan, usage and renewal date at a glance'];
+---
+<Site lang={lang} title={zh ? '价格 · OpenWeir' : 'Pricing · OpenWeir'} description={zh ? 'OpenWeir 以一个 SaaS 授权提供面板、节点和应用。联系我们获取报价。' : 'OpenWeir is one SaaS licence for the panel, the nodes and the apps. Contact us for a quote.'} path="/pricing/">
+  <section class="pr-hero">
+    <div class="pr-wash" aria-hidden="true"></div>
+    <div class="shell pr-head">
+      <h1 class="h1" data-reveal>{zh ? '一个授权，三个产品' : 'One licence, three products'}</h1>
+      <p class="lead" data-reveal style="--i:1">{zh ? '托管面板、你服务器上的节点程序、给客户的全平台应用，按你的服务规模报价。' : 'The hosted panel, the node programs for your servers and the apps for your customers, priced by the size of your service.'}</p>
+    </div>
+  </section>
+
+  <section class="section plans-sec">
+    <div class="shell plans">
+      <div class="card plan plan-main" data-reveal>
+        <h2 class="plan-name">{t.licence.name}</h2>
+        <p class="muted">{t.licence.for}</p>
+        <p class="price"><strong>{t.licence.price}</strong><span>{t.licence.period}</span></p>
+        <a class="btn btn-primary btn-lg" href={`mailto:${SALES}`}>{t.licence.cta}</a>
+        <ul class="spec">{licence.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+      </div>
+      <div class="card plan" data-reveal style="--i:1">
+        <h2 class="plan-name">{t.apps.name}</h2>
+        <p class="muted">{t.apps.for}</p>
+        <p class="price"><strong>{t.apps.price}</strong><span>{t.apps.period}</span></p>
+        <a class="btn btn-secondary btn-lg" href={`${b}/download/`}>{t.apps.cta}</a>
+        <ul class="spec">{apps.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><Faq lang={lang} /></div></section>
+
+  <section id="quote" class="section" aria-labelledby="quote-h">
+    <div class="shell"><div class="card closing"><Quote lang={lang} /></div></div>
+  </section>
+</Site>
+<style>
+  .pr-hero { position: relative; overflow: hidden; margin-top: -72px; padding-top: 72px; }
+  .pr-wash { position: absolute; inset: 0 0 auto; height: 600px; background: radial-gradient(ellipse 60% 70% at 50% 0%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%); pointer-events: none; }
+  .pr-head { position: relative; display: grid; justify-items: center; gap: 18px; padding-top: clamp(56px, 7vw, 96px); text-align: center; }
+  .pr-head .lead { text-align: center; }
+  .plans-sec { padding-top: 48px; }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 16px; }
+  .plan { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+  .plan-main { border-color: var(--edge); box-shadow: var(--shadow); }
+  .plan-name { color: var(--strong); font-size: 18px; font-weight: 600; }
+  .price { display: flex; align-items: baseline; gap: 8px; color: var(--strong); }
+  .price strong { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .price span { color: var(--subtle); font-size: 14px; }
+  .spec { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .spec li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; }
+  .spec :global(svg) { width: 16px; height: 16px; margin-top: 2px; color: var(--success); }
+  .closing { background: var(--elevated); }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+</style>
