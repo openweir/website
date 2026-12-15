@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import Faq from './Faq.astro';
 import Quote from './Quote.astro';
 import Icon from './Icon.astro';
-import { dict, base, SALES, type Lang } from '../i18n/site';
+import { dict, base, TELEGRAM, type Lang } from '../i18n/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh-CN';
@@ -31,7 +31,7 @@ const apps = zh
         <h2 class="plan-name">{t.licence.name}</h2>
         <p class="muted">{t.licence.for}</p>
         <p class="price"><strong>{t.licence.price}</strong><span>{t.licence.period}</span></p>
-        <a class="btn btn-primary btn-lg" href={`mailto:${SALES}`}>{t.licence.cta}</a>
+        <a class="btn btn-primary btn-lg" href={TELEGRAM} rel="noopener">{t.licence.cta}</a>
         <ul class="spec">{licence.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
       </div>
       <div class="card plan" data-reveal style="--i:1">

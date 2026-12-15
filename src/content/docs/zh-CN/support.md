@@ -7,10 +7,10 @@ description: 使用 OpenWeir 应用和服务时怎么获得帮助。
 ## 找谁
 
 - **账户、付款、套餐，或某个节点用不了**：联系你购买订阅的服务商。服务商在 OpenWeir 上运营自己的服务，账户和账单由他们处理。应用的账号页会显示服务商的网站和联系方式。
-- **OpenWeir 应用本身**（闪退、显示不对、隐私问题）：写信到 [support@openweir.org](mailto:support@openweir.org)。
-- **在 OpenWeir 上运营服务**（服务商）：写信到 [support@openweir.org](mailto:support@openweir.org)；还不是客户的话，写到 [sales@openweir.org](mailto:sales@openweir.org)。
+- **OpenWeir 应用本身**（闪退、显示不对、隐私问题）：写信到 [support@openweir.org](mailto:support@openweir.org)，或在我们的 [Telegram 群](https://t.me/openweir_group) 联系管理员。
+- **在 OpenWeir 上运营服务**（服务商），或 **想成为客户**：加入我们的 [Telegram 群](https://t.me/openweir_group) 联系管理员，或写信到 [support@openweir.org](mailto:support@openweir.org)。
 
-我们用中文或英文回复，通常在一个工作日内。
+我们用中文或英文回复，通常在一个工作日内。在 Telegram 群里请直接私信管理员，不要把账户信息发在群里。
 
 ## 写信时带上
 

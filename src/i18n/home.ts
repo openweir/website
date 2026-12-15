@@ -26,7 +26,7 @@ const en = {
     points: ['Landing nodes serve customers; relay nodes carry traffic the way you choose', 'Linux on x86-64 or ARM64, systemd or OpenRC', 'Usage, online devices and load back in the panel', 'Released under GPL-3.0 with full source'],
     more: 'How the nodes work',
   },
-  cta: 'Contact sales',
+  cta: 'Contact us',
   apps: 'Download the apps',
   regions: { hk: 'Hong Kong', jp: 'Japan', sg: 'Singapore', us: 'United States' },
   steps: {
@@ -79,8 +79,8 @@ const en = {
       { href: '/terms/', label: 'Terms of use' },
     ],
   },
-  faq: { eyebrow: 'FAQ', heading: 'Questions', text: 'Ask us anything before you decide.', more: 'Contact sales' },
-  band: { heading: 'Start with a quote', text: 'Tell us about your service and we reply within one business day.', primary: 'Contact sales', secondary: 'See pricing' },
+  faq: { eyebrow: 'FAQ', heading: 'Questions', text: 'Ask us anything before you decide.', more: 'Contact us' },
+  band: { heading: 'Start with a quote', text: 'Join our Telegram group and message an admin about your service.', primary: 'Contact us', secondary: 'See pricing' },
   shotAlt: {
     mac: 'The OpenWeir app on a Mac, connected, with the node list and the map',
     ios: 'The OpenWeir app on an iPhone, connected to Tokyo 03',
@@ -115,7 +115,7 @@ const zh: Home = {
     points: ['落地节点为客户服务，中转节点让流量走你选的出口', 'x86-64 或 ARM64 的 Linux，systemd 或 OpenRC', '用量、在线设备和负载都回到面板', '以 GPL-3.0 发布，附完整源码'],
     more: '节点怎么工作',
   },
-  cta: '联系购买',
+  cta: '联系我们',
   apps: '下载应用',
   regions: { hk: '香港', jp: '日本', sg: '新加坡', us: '美国' },
   steps: {
@@ -168,8 +168,8 @@ const zh: Home = {
       { href: '/terms/', label: '使用条款' },
     ],
   },
-  faq: { eyebrow: '常见问题', heading: '常见问题', text: '决定之前，有什么都可以问我们。', more: '联系购买' },
-  band: { heading: '先要一份报价', text: '介绍一下你的服务，我们在一个工作日内回复。', primary: '联系购买', secondary: '查看价格' },
+  faq: { eyebrow: '常见问题', heading: '常见问题', text: '决定之前，有什么都可以问我们。', more: '联系我们' },
+  band: { heading: '先要一份报价', text: '加入我们的 Telegram 群，联系管理员介绍你的服务。', primary: '联系我们', secondary: '查看价格' },
   shotAlt: {
     mac: 'Mac 上的 OpenWeir 应用：已连接，显示节点列表和地图',
     ios: 'iPhone 上的 OpenWeir 应用：已连接到东京 03',

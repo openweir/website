@@ -3,7 +3,7 @@
 
 export type Lang = 'en-US' | 'zh-CN';
 
-export const SALES = 'sales@openweir.org';
+export const TELEGRAM = 'https://t.me/openweir_group';
 export const SUPPORT = 'support@openweir.org';
 export const APP_STORE = 'https://apps.apple.com/app/openweir/'; // set the numeric id once the app is live
 
@@ -29,7 +29,7 @@ const en = {
     apps: 'Apps',
     pricing: 'Pricing',
     docs: 'Docs',
-    contact: 'Contact sales',
+    contact: 'Contact us',
     download: 'Download',
     support: 'Support',
     privacy: 'Privacy',
@@ -41,7 +41,7 @@ const en = {
     title: 'Run your proxy service',
     lead:
       'OpenWeir is one hosted service: the panel your customers buy from, the nodes that carry their traffic, and apps for every device, routers included.',
-    cta: 'Contact sales',
+    cta: 'Contact us',
     caption: 'A weir holds the river at a set level and lets it through in measured steps.',
   },
   panel: {
@@ -98,7 +98,7 @@ const en = {
       period: 'per month, by size',
       includes:
         'The hosted panel with your domains and branding, the landing and relay node programs for your servers, the OpenWeir apps for your users, upgrades, and support by email.',
-      cta: 'Ask for a quote',
+      cta: 'Ask for a quote on Telegram',
     },
     apps: {
       name: 'Apps',
@@ -116,7 +116,7 @@ const en = {
       { q: 'Where do the nodes run?', a: 'On your own Linux servers, x86-64 or ARM64, with systemd or OpenRC. The panel gives each server a one-time install command; you can run as many landing and relay nodes as you need.' },
       { q: 'Which clients can my users use?', a: 'The OpenWeir apps, and the common third-party clients too: the panel serves subscriptions for Clash and mihomo, sing-box, Surge, Loon, Quantumult X and Shadowrocket.' },
       { q: 'How do payments work?', a: 'Customers pay you directly. The panel supports Stripe, EPay, Cryptomus and GMPay, with one settlement currency and automatic exchange rates.' },
-      { q: 'Can I try it first?', a: 'Yes. Write to us with the size of your service and we will set up a trial panel.' },
+      { q: 'Can I try it first?', a: 'Yes. Join our Telegram group, message an admin with the size of your service, and we will set up a trial panel.' },
       { q: 'Is the panel open source?', a: 'No. The panel is offered as a hosted service. The node programs are released under GPL-3.0 with their full source.' },
     ],
   },
@@ -138,7 +138,8 @@ const en = {
     docs: 'Docs',
     legal: 'Legal',
     contact: 'Contact',
-    sales: 'Sales',
+    telegram: 'Telegram group',
+    admins: 'message an admin',
     support: 'Support',
     copyright: '© 2026 OpenWeir',
     tagline: 'The hosted platform for proxy service providers.',
@@ -172,7 +173,7 @@ const zh: Dict = {
     apps: '应用',
     pricing: '价格',
     docs: '文档',
-    contact: '联系购买',
+    contact: '联系我们',
     download: '下载',
     support: '支持',
     privacy: '隐私',
@@ -183,7 +184,7 @@ const zh: Dict = {
   hero: {
     title: '运营你的代理服务',
     lead: 'OpenWeir 是一整套托管服务：客户下单的面板、承载流量的节点，以及覆盖各种设备（包括路由器）的应用。',
-    cta: '联系购买',
+    cta: '联系我们',
     caption: '堰把河水稳在设定的水位，再一级一级放过去。',
   },
   panel: {
@@ -239,7 +240,7 @@ const zh: Dict = {
       price: '报价',
       period: '按月，按规模',
       includes: '托管面板（用你的域名和品牌）、部署在你服务器上的落地与中转节点程序、给用户的 OpenWeir 应用、持续升级和邮件支持。',
-      cta: '获取报价',
+      cta: '在 Telegram 获取报价',
     },
     apps: {
       name: '应用',
@@ -257,7 +258,7 @@ const zh: Dict = {
       { q: '节点跑在哪里？', a: '跑在你自己的 Linux 服务器上，x86-64 或 ARM64，systemd 或 OpenRC 都可以。面板为每台服务器生成一次性的安装命令，落地和中转节点想加多少都行。' },
       { q: '用户能用哪些客户端？', a: '可以用 OpenWeir 应用，也可以用常见的第三方客户端：面板为 Clash 和 mihomo、sing-box、Surge、Loon、Quantumult X、Shadowrocket 输出订阅。' },
       { q: '怎么收款？', a: '客户直接付款给你。面板支持 Stripe、易支付、Cryptomus 和 GMPay，一种结算货币，自动汇率。' },
-      { q: '可以先试用吗？', a: '可以。写信告诉我们你的服务规模，我们给你开一个试用面板。' },
+      { q: '可以先试用吗？', a: '可以。加入我们的 Telegram 群，联系管理员说明你的服务规模，我们给你开一个试用面板。' },
       { q: '面板开源吗？', a: '不开源，面板以托管服务的方式提供。节点程序按 GPL-3.0 发布，附完整源码。' },
     ],
   },
@@ -278,7 +279,8 @@ const zh: Dict = {
     docs: '文档',
     legal: '法律',
     contact: '联系',
-    sales: '销售',
+    telegram: 'Telegram 群',
+    admins: '联系管理员',
     support: '支持',
     copyright: '© 2026 OpenWeir',
     tagline: '面向代理服务商的托管平台。',

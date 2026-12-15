@@ -10,7 +10,7 @@ What to enter for the iOS and iPadOS app (`org.openweir.app`). Not published on 
 | Support URL | https://openweir.org/support/ |
 | Marketing URL | https://openweir.org/ |
 
-The app should link only to these three pages and /terms/, never to /pricing/ or sales.
+The app should link only to these three pages and /terms/, never to /pricing/ or the Telegram group.
 
 ## App Privacy
 

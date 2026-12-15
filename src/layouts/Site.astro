@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { dict, base, other, SALES, SUPPORT, type Lang } from '../i18n/site';
+import { dict, base, other, TELEGRAM, SUPPORT, type Lang } from '../i18n/site';
 
 interface Props {
   lang: Lang;
@@ -99,7 +99,7 @@ const logo = 'M15.56 54.92L15.56 34.01Q15.56 32.042 17.036 30.566L30.566 17.036Q
               <li><a href={`${b}/support/`}>{t.nav.support}</a></li>
             </ul></div>
             <div><h2 class="foot-h">{t.footer.contact}</h2><ul>
-              <li><a href={`mailto:${SALES}`}>{SALES}</a></li>
+              <li><a href={TELEGRAM} rel="noopener">{t.footer.telegram}</a> <span class="note">· {t.footer.admins}</span></li>
               <li><a href={`mailto:${SUPPORT}`}>{SUPPORT}</a></li>
             </ul></div>
           </div>
@@ -120,6 +120,7 @@ const logo = 'M15.56 54.92L15.56 34.01Q15.56 32.042 17.036 30.566L30.566 17.036Q
       .foot ul { display: grid; gap: 8px; }
       .foot ul a { color: var(--subtle); font-size: 14px; text-decoration: none; }
       .foot ul a:hover { color: var(--strong); }
+      .foot .note { color: var(--subtle); font-size: 13px; }
       .foot-last { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-block: 20px 28px; border-top: 1px solid var(--hairline); }
       .foot-last a { color: inherit; text-decoration: none; }
       .foot-last a:hover { color: var(--strong); }

@@ -6,10 +6,10 @@ description: How to get help with the OpenWeir apps and services.
 ## Who to contact
 
 - **Your account, payments, plans or a server that does not work**: contact the provider you bought your subscription from. Providers run their own services on OpenWeir and handle their own accounts and billing. Their website and support address are shown on the app's account page.
-- **The OpenWeir apps themselves** (a crash, something that looks wrong, a question about privacy): write to [support@openweir.org](mailto:support@openweir.org).
-- **Running a service on OpenWeir** (operators): write to [support@openweir.org](mailto:support@openweir.org), or to [sales@openweir.org](mailto:sales@openweir.org) if you are not a customer yet.
+- **The OpenWeir apps themselves** (a crash, something that looks wrong, a question about privacy): write to [support@openweir.org](mailto:support@openweir.org), or ask in our [Telegram group](https://t.me/openweir_group) and message an admin.
+- **Running a service on OpenWeir** (operators), or **becoming a customer**: join our [Telegram group](https://t.me/openweir_group) and message an admin, or write to [support@openweir.org](mailto:support@openweir.org).
 
-We reply in English or Chinese, usually within one business day.
+We reply in English or Chinese, usually within one business day. In the Telegram group, message an admin directly rather than posting account details in the group.
 
 ## What to include
 

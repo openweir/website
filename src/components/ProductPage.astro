@@ -20,7 +20,7 @@ const zh = lang === 'zh-CN';
       <p class="lead" data-reveal style="--i:1">{product.lead}</p>
       <div class="actions" data-reveal style="--i:2">
         <a class="btn btn-primary btn-lg" href={`${b}/pricing/`}>{zh ? '查看价格' : 'See pricing'}</a>
-        <a class="btn btn-secondary btn-lg" href="#quote">{zh ? '联系购买' : 'Contact sales'}</a>
+        <a class="btn btn-secondary btn-lg" href="#quote">{zh ? '联系我们' : 'Contact us'}</a>
       </div>
       <nav class="toc" aria-label={zh ? '本页内容' : 'On this page'} data-reveal style="--i:3">
         {product.chapters.map((c) => <a href={`#${c.id}`}>{c.heading}</a>)}
