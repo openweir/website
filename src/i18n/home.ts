@@ -8,10 +8,16 @@ const en = {
     eyebrow: 'Three products, one licence',
     heading: 'Everything between you and your customers',
     items: [
-      { key: 'panel', title: 'Panel', text: 'Plans, payments, subscriptions, support and staff, hosted for you on your domains.', link: 'About the panel' },
+      { key: 'panel', title: 'Panel', text: 'An admin console for you and a site for your customers, hosted on your domains.', link: 'About the panel' },
       { key: 'nodes', title: 'Nodes', text: 'Landing and relay programs for your Linux servers. One command to install, upgrades on their own.', link: 'About the nodes' },
       { key: 'apps', title: 'Apps', text: 'iPhone, iPad, Mac, Windows, Linux, Android and OpenWrt routers. Customers sign in and connect.', link: 'About the apps' },
     ],
+  },
+  customers: {
+    eyebrow: 'Customer site',
+    heading: 'A site your customers sign in to',
+    text: 'Sign-up, plans and checkout, then a user centre with their subscriptions, usage, orders, wallet, referrals and tickets, on your domain and in their language.',
+    points: ['Subscription, data left and expiry at a glance', 'One-click import to every common client', 'Orders, balance, points and referrals', 'Tickets and your help centre'],
   },
   nodes: {
     eyebrow: 'Nodes',
@@ -91,10 +97,16 @@ const zh: Home = {
     eyebrow: '三个产品，一个授权',
     heading: '你和客户之间的一切',
     items: [
-      { key: 'panel', title: '面板', text: '套餐、收款、订阅、工单和员工，用你的域名，由我们托管。', link: '了解面板' },
+      { key: 'panel', title: '面板', text: '给你的管理端和给客户的用户端，用你的域名，由我们托管。', link: '了解面板' },
       { key: 'nodes', title: '节点', text: '跑在你 Linux 服务器上的落地和中转程序，一条命令安装，自己升级。', link: '了解节点' },
       { key: 'apps', title: '应用', text: 'iPhone、iPad、Mac、Windows、Linux、Android 和 OpenWrt 路由器，客户登录就能连接。', link: '了解应用' },
     ],
+  },
+  customers: {
+    eyebrow: '用户端',
+    heading: '客户登录的网站',
+    text: '注册、选购和结账，然后是用户中心：订阅、用量、订单、钱包、邀请和工单，用你的域名，按客户的语言显示。',
+    points: ['订阅、剩余流量和到期一目了然', '一键导入到常见客户端', '订单、余额、积分和邀请返利', '工单和你的帮助中心'],
   },
   nodes: {
     eyebrow: '节点',

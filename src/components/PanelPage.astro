@@ -7,13 +7,15 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = products[lang].panel;
 const zh = lang === 'zh-CN';
+const l = zh ? 'zh' : 'en';
 const figures = {
-  serve: { src: '/shots/admin-host-dark.webp', alt: zh ? '管理端里一台运行中的落地主机' : 'A running landing server in the admin console', width: 1440, height: 720 },
+  serve: { src: `/shots/user-center-${l}.webp`, alt: zh ? '客户的用户中心：剩余流量、到期、当前订阅和一键导入' : 'Your customer’s account page: data left, expiry, the current subscription and one-click import', width: 1440, height: 1200 },
+  run: { src: `/shots/admin-host-dark-${l}.webp`, alt: zh ? '管理端里一台运行中的落地主机' : 'A running landing server in the admin console', width: 1440, height: 720 },
 };
 ---
 <Site lang={lang} title={p.title} description={p.description} path="/products/panel/">
   <ProductPage lang={lang} product={p} figures={figures}>
-    <figure class="hero-frame"><img src="/shots/admin-overview.webp" alt={zh ? '管理端概览：待处理事项、服务器和经营概况' : 'The admin console overview: things to handle, servers and the month’s business'} width="1440" height="1016" /></figure>
+    <figure class="hero-frame"><img src={`/shots/admin-overview-${l}.webp`} alt={zh ? '管理端概览：待处理事项、服务器和经营概况' : 'The admin console overview: things to handle, servers and the month’s business'} width="1440" height="1016" /></figure>
   </ProductPage>
 </Site>
 <style>

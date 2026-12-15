@@ -16,6 +16,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const h = home[lang];
 const b = base(lang);
+const l = lang === 'zh-CN' ? 'zh' : 'en';
 const tiles = ['windows', 'macos', 'linux', 'ios', 'android', 'openwrt'] as const;
 const productIcon: Record<string, string> = { panel: 'panel', nodes: 'node', apps: 'device' };
 ---
@@ -36,9 +37,9 @@ const productIcon: Record<string, string> = { panel: 'panel', nodes: 'node', app
     </div>
     <div class="stack" data-reveal style="--i:2">
       <div class="glow" aria-hidden="true"></div>
-      <figure class="stack-admin"><img src="/shots/admin-overview.webp" alt={h.shotAlt.admin} width={1440} height={1016} loading="eager" decoding="async" /></figure>
-      <div class="stack-mac"><Shot name="mac" alt={h.shotAlt.mac} width={1080} height={700} eager /></div>
-      <div class="stack-ios"><Shot name="ios" alt={h.shotAlt.ios} width={390} height={844} eager /></div>
+      <figure class="stack-admin"><img src={`/shots/admin-overview-${l}.webp`} alt={h.shotAlt.admin} width={1440} height={1016} loading="eager" decoding="async" /></figure>
+      <div class="stack-mac"><Shot lang={lang} name="mac" alt={h.shotAlt.mac} width={1080} height={700} eager /></div>
+      <div class="stack-ios"><Shot lang={lang} name="ios" alt={h.shotAlt.ios} width={390} height={844} eager /></div>
     </div>
   </div>
 </section>
@@ -72,13 +73,27 @@ const productIcon: Record<string, string> = { panel: 'panel', nodes: 'node', app
       <a class="more" href={`${b}/products/panel/`} data-reveal style="--i:3">{h.panel.more} →</a>
     </div>
     <figure class="frame" data-reveal style="--i:1">
-      <img src="/shots/admin-overview.webp" alt={h.shotAlt.admin} width={1440} height={1016} loading="lazy" decoding="async" />
+      <img src={`/shots/admin-overview-${l}.webp`} alt={h.shotAlt.admin} width={1440} height={1016} loading="lazy" decoding="async" />
     </figure>
   </div>
 </section>
 
 <section class="section ruled">
   <div class="shell split flip">
+    <figure class="frame" data-reveal style="--i:1">
+      <img src={`/shots/user-center-${l}.webp`} alt={lang === 'zh-CN' ? '客户的用户中心：剩余流量、到期、当前订阅和一键导入' : 'Your customer’s account page: data left, expiry, the current subscription and one-click import'} width={1440} height={1200} loading="lazy" decoding="async" />
+    </figure>
+    <div class="split-copy">
+      <p class="eyebrow" data-reveal>{h.customers.eyebrow}</p>
+      <h2 class="h2" data-reveal>{h.customers.heading}</h2>
+      <p class="lead" data-reveal style="--i:1">{h.customers.text}</p>
+      <ul class="ticks" data-reveal style="--i:2">{h.customers.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section ruled">
+  <div class="shell split">
     <div class="split-copy">
       <p class="eyebrow" data-reveal>{h.nodes.eyebrow}</p>
       <h2 class="h2" data-reveal>{h.nodes.heading}</h2>
@@ -87,8 +102,8 @@ const productIcon: Record<string, string> = { panel: 'panel', nodes: 'node', app
       <a class="more" href={`${b}/products/nodes/`} data-reveal style="--i:3">{h.nodes.more} →</a>
     </div>
     <div class="pair" data-reveal style="--i:1">
-      <figure class="frame pair-back"><img src="/shots/admin-host-dark.webp" alt={lang === 'zh-CN' ? '管理端里一台运行中的落地主机：版本、在线用户、负载和流量' : 'A running landing server in the admin console: version, online users, load and traffic'} width={1440} height={720} loading="lazy" decoding="async" /></figure>
-      <figure class="frame pair-front"><img src="/shots/admin-install.webp" alt={lang === 'zh-CN' ? '新服务器的安装命令，只能用一次，60 分钟内有效' : 'The install command for a new server, usable once within 60 minutes'} width={1440} height={620} loading="lazy" decoding="async" /></figure>
+      <figure class="frame pair-back"><img src={`/shots/admin-host-dark-${l}.webp`} alt={lang === 'zh-CN' ? '管理端里一台运行中的落地主机：版本、在线用户、负载和流量' : 'A running landing server in the admin console: version, online users, load and traffic'} width={1440} height={720} loading="lazy" decoding="async" /></figure>
+      <figure class="frame pair-front"><img src={`/shots/admin-install-${l}.webp`} alt={lang === 'zh-CN' ? '新服务器的安装命令，只能用一次，60 分钟内有效' : 'The install command for a new server, usable once within 60 minutes'} width={1440} height={620} loading="lazy" decoding="async" /></figure>
     </div>
   </div>
 </section>
@@ -112,8 +127,8 @@ const productIcon: Record<string, string> = { panel: 'panel', nodes: 'node', app
       <a class="more" href={`${b}/products/apps/`}>{h.platforms.more} →</a>
     </div>
     <div class="devices" data-reveal style="--i:1">
-      <div class="devices-mac"><Shot name="mac" alt={h.shotAlt.mac} width={1080} height={700} /></div>
-      <div class="devices-ios"><Shot name="ios" alt={h.shotAlt.ios} width={390} height={844} /></div>
+      <div class="devices-mac"><Shot lang={lang} name="mac" alt={h.shotAlt.mac} width={1080} height={700} /></div>
+      <div class="devices-ios"><Shot lang={lang} name="ios" alt={h.shotAlt.ios} width={390} height={844} /></div>
     </div>
   </div>
 </section>
@@ -176,7 +191,7 @@ const productIcon: Record<string, string> = { panel: 'panel', nodes: 'node', app
   .product .more { margin-top: 6px; }
 
   .split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .split.flip { grid-template-columns: 5fr 7fr; }
+  .split.flip { grid-template-columns: 7fr 5fr; }
   .split-copy { display: grid; gap: 16px; justify-items: start; }
   .ticks { display: grid; gap: 10px; margin: 4px 0; }
   .ticks li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; }

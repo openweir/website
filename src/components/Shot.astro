@@ -1,11 +1,13 @@
 ---
 // A screenshot from the design boards; light and dark versions follow the page's mode.
-interface Props { name: 'mac' | 'ios'; alt: string; width: number; height: number; eager?: boolean }
-const { name, alt, width, height, eager = false } = Astro.props;
+import type { Lang } from '../i18n/site';
+interface Props { name: 'mac' | 'ios'; lang: Lang; alt: string; width: number; height: number; eager?: boolean }
+const { name, lang, alt, width, height, eager = false } = Astro.props;
+const l = lang === 'zh-CN' ? 'zh' : 'en';
 ---
 <span class={`shot shot-${name}`}>
-  <img class="s-light" src={`/shots/${name}-light.webp`} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-  <img class="s-dark" src={`/shots/${name}-dark.webp`} alt="" aria-hidden="true" width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="s-light" src={`/shots/${name}-light-${l}.webp`} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="s-dark" src={`/shots/${name}-dark-${l}.webp`} alt="" aria-hidden="true" width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 </span>
 <style>
   .shot { display: block; position: relative; }
