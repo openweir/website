@@ -34,7 +34,7 @@ npx wrangler dev # 带 Worker 运行构建好的站点，http://localhost:8787
 | `/dl/<repo>/latest/<file>` | 重定向到带版本号的路径。`<file>` 是去掉版本号的发布文件名，比如 `OpenWeir-macos-arm64.dmg` |
 | `/dl/<repo>/<tag>/<file>` | 发布文件本身，来自 Cloudflare 缓存（第一次请求时从 GitHub 取），带文件名、大小、SHA-256 ETag，支持 Range 请求 |
 
-只提供 `openweir/app-native` 和 `openweir/openwrt` 的公开发布文件，其他路径一律 404。超过 500 MB 的文件直接从 GitHub 转发，不缓存。Worker 不带令牌读取 GitHub API；要提高限额，把一个不带任何权限的 fine-grained 令牌设为 `GITHUB_TOKEN` 密钥（`npx wrangler secret put GITHUB_TOKEN`）。
+只提供 `openweir/app-native` 和 `openweir/openwrt` 的公开发布文件，其他路径一律 404。超过 500 MB 的文件直接从 GitHub 转发，不缓存。Worker 需要一个 GitHub 令牌：不带令牌时，它和 Cloudflare 地址上的所有请求共用 GitHub 每小时 60 次的限额，这个限额总是用完的。创建一个只能访问公开仓库、不带任何权限的 fine-grained 令牌，在每个 Worker 上设为 `GITHUB_TOKEN` 密钥（`npx wrangler secret put GITHUB_TOKEN`，预览环境再加 `--env preview`）。Worker 读不到 GitHub 又没有缓存时，带版本号的链接重定向到 GitHub 上的文件，`latest` 链接重定向到最新版本页面。
 
 ## 部署
 

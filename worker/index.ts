@@ -71,11 +71,17 @@ async function download(request: Request, url: URL, env: Env, ctx: ExecutionCont
   const [repo, tag, name] = parts;
   if (!REPOS.has(repo) || !/^[A-Za-z0-9._+-]+$/.test(name)) return notFound(request, env);
 
+  const versioned = /^v\d+(\.\d+){1,3}$/.test(tag);
+  if (tag !== 'latest' && !versioned) return notFound(request, env);
+  // Without release data the file still comes from GitHub itself.
+  const github = `https://github.com/${OWNER}/${repo}/releases/${versioned ? `download/${tag}/${name}` : 'latest'}`;
+
   let data: Repo;
   try {
     data = await repoData(repo, url, env, ctx);
-  } catch {
-    return unavailable();
+  } catch (e) {
+    console.error(String(e));
+    return fallback(github);
   }
 
   if (tag === 'latest') {
@@ -84,13 +90,13 @@ async function download(request: Request, url: URL, env: Env, ctx: ExecutionCont
     return redirect(`/dl/${repo}/${found.release.tag}/${found.asset.name}`, 302);
   }
 
-  if (!/^v\d+(\.\d+){1,3}$/.test(tag)) return notFound(request, env);
   let release = data.releases.find((r) => r.tag === tag);
   if (!release) {
     try {
       release = await olderRelease(repo, tag, url, env, ctx);
-    } catch {
-      return unavailable();
+    } catch (e) {
+      console.error(String(e));
+      return fallback(github);
     }
   }
   const asset = release?.assets.find((a) => a.name === name);
@@ -141,7 +147,8 @@ async function summary(url: URL, env: Env, ctx: ExecutionContext): Promise<Respo
         files,
       };
     }
-  } catch {
+  } catch (e) {
+    console.error(String(e));
     return unavailable();
   }
   return new Response(JSON.stringify(out), {
@@ -176,7 +183,7 @@ async function cachedJson<T>(key: string, url: URL, ctx: ExecutionContext, load:
   if (!hit) return refresh();
   const value = (await hit.json()) as T;
   const age = Date.now() - Number(hit.headers.get('x-fetched') ?? 0);
-  if (age > META_FRESH * 1000) ctx.waitUntil(refresh().catch(() => {}));
+  if (age > META_FRESH * 1000) ctx.waitUntil(refresh().catch((e) => console.error(String(e))));
   memo.set(key, { at: Date.now() - age, value });
   return value;
 }
@@ -235,8 +242,8 @@ function toRelease(repo: string, r: GitHubRelease): Release {
 }
 
 class GitHubError extends Error {
-  constructor(readonly status: number, path: string) {
-    super(`GitHub ${path}: ${status}`);
+  constructor(readonly status: number, path: string, remaining: string | null) {
+    super(`GitHub ${path}: ${status}${remaining === null ? '' : `, ${remaining} requests left`}`);
   }
 }
 
@@ -248,7 +255,7 @@ async function github<T>(path: string, env: Env): Promise<T> {
   };
   if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
   const response = await fetch(`https://api.github.com${path}`, { headers });
-  if (!response.ok) throw new GitHubError(response.status, path);
+  if (!response.ok) throw new GitHubError(response.status, path, response.headers.get('x-ratelimit-remaining'));
   return response.json<T>();
 }
 
@@ -330,6 +337,10 @@ function withState(request: Request, response: Response, state: string): Respons
   const out = new Response(request.method === 'HEAD' ? null : response.body, response);
   out.headers.set('x-openweir-cache', state);
   return out;
+}
+
+function fallback(location: string): Response {
+  return new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store' } });
 }
 
 function redirect(location: string, status: 301 | 302): Response {

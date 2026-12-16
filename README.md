@@ -34,7 +34,7 @@ The download page links to `/dl/<repo>/latest/<file>`, which the Worker redirect
 | `/dl/<repo>/latest/<file>` | A redirect to the versioned path. `<file>` is the release file's name with the version taken out, e.g. `OpenWeir-macos-arm64.dmg` |
 | `/dl/<repo>/<tag>/<file>` | The release file itself, from Cloudflare's cache (fetched from GitHub on the first request), with its name, size, SHA-256 ETag and Range requests |
 
-Only the public release files of `openweir/app-native` and `openweir/openwrt` are served; any other path is a 404. Files over 500 MB are passed through from GitHub without caching. The Worker reads GitHub's API without a token; to raise its rate limit, set a fine-grained token with no permissions as the `GITHUB_TOKEN` secret (`npx wrangler secret put GITHUB_TOKEN`).
+Only the public release files of `openweir/app-native` and `openweir/openwrt` are served; any other path is a 404. Files over 500 MB are passed through from GitHub without caching. The Worker needs a GitHub token: without one it shares GitHub's limit of 60 requests an hour with everything else on Cloudflare's addresses, which is always used up. Create a fine-grained token with public repository access only and no permissions, and set it on each Worker as the `GITHUB_TOKEN` secret (`npx wrangler secret put GITHUB_TOKEN`, and again with `--env preview`). While the Worker cannot read GitHub and has nothing cached, versioned links redirect to the file on GitHub and `latest` links to the latest release page.
 
 ## Deploy
 
