@@ -2,12 +2,30 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "openweir-website",
   "account_id": "adff9630a2d4065492eda15f771e1f90",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only release downloads run the Worker; every page is a static file.
+    "run_worker_first": ["/dl", "/dl/*"]
   },
   // Custom domains (openweir.org, www) are bound in the Cloudflare dashboard, not here.
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  "env": {
+    // `wrangler deploy --env preview`: the same site on preview.openweir.org, kept out of search engines.
+    "preview": {
+      "name": "openweir-website-preview",
+      "routes": [{ "pattern": "preview.openweir.org", "custom_domain": true }],
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "not_found_handling": "404-page",
+        "run_worker_first": true
+      },
+      "vars": { "PREVIEW": "1" }
+    }
+  }
 }

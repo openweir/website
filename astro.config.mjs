@@ -18,6 +18,8 @@ export default defineConfig({
         'zh-CN': { label: '简体中文', lang: 'zh-CN' },
       },
       customCss: ['./src/styles/docs.css'],
+      routeMiddleware: './src/routeData.ts',
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/openweir' }],
       sidebar: [
         {
           label: 'App guide',
@@ -36,12 +38,13 @@ export default defineConfig({
             { slug: 'support', label: 'Support', translations: { 'zh-CN': '支持' } },
             { slug: 'privacy', label: 'Privacy policy', translations: { 'zh-CN': '隐私政策' } },
             { slug: 'terms', label: 'Terms of use', translations: { 'zh-CN': '使用条款' } },
-            { slug: 'download', label: 'Download', translations: { 'zh-CN': '下载' } },
+            // The download page is a product page; src/routeData.ts points the Chinese sidebar at /zh-CN/download/.
+            { link: '/download/', label: 'Download', translations: { 'zh-CN': '下载' } },
           ],
         },
       ],
       head: [{ tag: 'meta', attrs: { name: 'theme-color', content: '#365ff5' } }],
-      plugins: [starlightLinksValidator({ errorOnLocalLinks: false, exclude: ['/', '/zh-CN/', '/products/**', '/zh-CN/products/**', '/pricing/', '/zh-CN/pricing/'] })],
+      plugins: [starlightLinksValidator({ errorOnLocalLinks: false, exclude: ['/', '/zh-CN/', '/download/', '/download/#*', '/zh-CN/download/', '/zh-CN/download/#*', '/products/**', '/zh-CN/products/**', '/pricing/', '/zh-CN/pricing/'] })],
       lastUpdated: false,
       pagination: true,
     }),

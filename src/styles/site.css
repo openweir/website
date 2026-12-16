@@ -67,6 +67,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: var(--link); }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .shell { width: min(calc(100% - 2 * var(--gutter)), var(--width)); margin-inline: auto; }
@@ -129,11 +130,16 @@ button, input { font: inherit; color: inherit; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 0; background: transparent; color: var(--subtle); cursor: pointer; }
 .icon-btn:hover { color: var(--strong); background: var(--recessed); }
 .icon-btn svg { width: 18px; height: 18px; }
+.gh-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 8px; color: var(--text); font-size: 14px; text-decoration: none; }
+.gh-btn:hover { background: var(--recessed); }
+.gh-btn svg { width: 16px; height: 16px; }
+.gh-stars { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--recessed); color: var(--strong); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+.gh-btn:hover .gh-stars { background: var(--fill); }
 .lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 8px; color: var(--text); font-size: 14px; text-decoration: none; }
 .lang-btn:hover { background: var(--recessed); }
 .lang-btn svg { width: 16px; height: 16px; }
 [data-mode='dark'] .i-moon, [data-mode='light'] .i-sun { display: none; }
-@media (max-width: 900px) { .nav, .tools .hide-s { display: none; } }
+@media (max-width: 900px) { .nav, .tools .hide-s, .gh-label { display: none; } }
 
 /* Reveal */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }

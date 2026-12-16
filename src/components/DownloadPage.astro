@@ -1,0 +1,592 @@
+---
+// The download page. Links go to /dl/<repo>/latest/<file>, which always serves the newest
+// release that has the file; versions, sizes and SHA-256 come from /dl/releases.json.
+import Site from '../layouts/Site.astro';
+import Shot from './Shot.astro';
+import platforms from '../data/platforms.json';
+import { base, type Lang } from '../i18n/site';
+import { copy, rows, latest, APP_REPO, GITHUB_MARK, ROUTER_REPO, type PlatformId } from '../i18n/download';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const b = base(lang);
+const zh = lang === 'zh-CN';
+const icons = platforms as Record<string, string>;
+const order: PlatformId[] = ['macos', 'windows', 'linux', 'android', 'ios', 'openwrt'];
+
+// What the script needs to fill the featured download for the detected device.
+const featured = Object.fromEntries(
+  Object.entries(rows).flatMap(([platform, list]) =>
+    list.map((row) => {
+      const other = list.find((r) => r.id !== row.id);
+      return [row.id, {
+        platform,
+        name: t.featuredLabel[row.id],
+        button: t.downloadFor(t.short[platform as PlatformId]),
+        files: row.files,
+        other: other && { id: other.id, text: t.alsoFor(t.rowLabel[other.id]), href: latest('app-native', other.files[0].key) },
+      }];
+    }),
+  ),
+);
+const script = {
+  lang,
+  featured,
+  icons: Object.fromEntries(order.map((p) => [p, icons[p]])),
+  ios: { name: t.names.ios, status: t.ios.status },
+  version: t.version('{v}'),
+  unavailable: t.unavailable,
+  copy: t.copy,
+  copied: t.copied,
+};
+---
+<Site lang={lang} title={zh ? '下载 · OpenWeir' : 'Download · OpenWeir'} description={t.description} path="/download/">
+  <div data-dl>
+    <script type="application/json" id="dl-data" set:html={JSON.stringify(script)} />
+
+    <section class="dl-hero">
+      <div class="shell dl-grid">
+        <div class="dl-copy">
+          <h1 class="h1" data-reveal>{t.h1}</h1>
+          <p class="lead" data-reveal style="--i:1">{t.lead}</p>
+
+          <div class="card feature" data-feature data-reveal style="--i:2">
+            <div class="f-pick" data-f-generic>
+              <p class="f-name">{t.pick}</p>
+              <a class="btn btn-secondary btn-lg" href="#platforms">{t.seeAll}</a>
+            </div>
+            <div class="f-device" data-f-device hidden>
+              <span class="f-icon" data-f-icon></span>
+              <div class="f-text">
+                <p class="f-for">{t.forYou}</p>
+                <h2 class="f-name" data-f-name></h2>
+                <p class="f-meta" data-f-meta></p>
+              </div>
+              <div class="f-actions" data-f-actions></div>
+              <a class="f-alt" data-f-alt hidden></a>
+            </div>
+          </div>
+
+          <p class="dl-meta small" data-reveal style="--i:3">
+            <span data-release hidden></span>
+            <a data-notes href={`${APP_REPO}/releases/latest`} rel="noopener">{t.notes}</a>
+            <a class="gh-link" href={APP_REPO} rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK}/></svg>
+              {t.openSource}
+              <span class="star-count" data-stars="app-native" hidden></span>
+            </a>
+          </p>
+        </div>
+        <div class="dl-visual" data-reveal style="--i:2">
+          <div class="d-mac"><Shot lang={lang} name="mac" alt={zh ? 'Mac 上的 OpenWeir 应用' : 'The OpenWeir app on a Mac'} width={1080} height={700} eager /></div>
+          <div class="d-ios"><Shot lang={lang} name="ios" alt={zh ? 'iPhone 上的 OpenWeir 应用' : 'The OpenWeir app on an iPhone'} width={390} height={844} eager /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="section ruled" aria-labelledby="platforms-h">
+      <div class="shell">
+        <div class="sec-head">
+          <h2 id="platforms-h" class="h2" data-reveal>{t.platformsHeading}</h2>
+          <p class="lead" data-reveal style="--i:1">{t.platformsLead}</p>
+        </div>
+        <ul class="plats">
+          {order.map((p, i) => (
+            <li id={p} class="card plat" data-platform={p} data-reveal style={`--i:${i % 3}`}>
+              <div class="plat-head">
+                <span class="plat-icon" set:html={icons[p]} />
+                <h3 class="h3">{t.names[p]}</h3>
+                {p !== 'ios' && <span class="ver" data-ver={p === 'openwrt' ? 'openwrt' : 'app-native'} hidden></span>}
+              </div>
+              <p class="req">{t.requires[p]}</p>
+
+              {p in rows && (
+                <ul class="rows">
+                  {rows[p as keyof typeof rows].map((row) => (
+                    <li class="row" data-row={row.id}>
+                      <div class="row-text">
+                        <span class="row-name">{t.rowLabel[row.id]}</span>
+                        <span class="row-meta" data-row-meta>{row.files.map((f) => f.format).join(' · ')}</span>
+                      </div>
+                      <div class="row-btns">
+                        {row.files.map((f) => (
+                          <a class="btn btn-secondary" href={latest('app-native', f.key)} data-file={f.key} aria-label={`${t.download} ${t.names[p]} ${t.rowLabel[row.id]} ${f.format}`}>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+                            {row.files.length > 1 ? `.${f.format.toLowerCase()}` : t.download}
+                          </a>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {p === 'ios' && (
+                <div class="soon">
+                  <p class="soon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>{t.ios.status}</p>
+                  <p class="muted small">{t.ios.text}</p>
+                </div>
+              )}
+
+              {p === 'openwrt' && (
+                <div class="router" data-router>
+                  <div class="router-fields" data-router-fields hidden>
+                    <label class="field">
+                      <span>{t.router.release}</span>
+                      <select data-router-ext>
+                        {t.router.releases.map((r) => <option value={r.ext}>{r.label} (.{r.ext})</option>)}
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>{t.router.arch}</span>
+                      <select data-router-arch></select>
+                    </label>
+                    <p class="hint"><code>grep DISTRIB_ARCH /etc/openwrt_release</code></p>
+                    <div class="row router-row">
+                      <div class="row-text">
+                        <span class="row-name" data-router-name></span>
+                        <span class="row-meta" data-router-meta></span>
+                      </div>
+                      <a class="btn btn-secondary" data-router-link href={`${ROUTER_REPO}/releases/latest`}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+                        {t.download}
+                      </a>
+                    </div>
+                  </div>
+                  <a class="more" href={`${ROUTER_REPO}/releases/latest`} rel="noopener">{t.router.all} →</a>
+                </div>
+              )}
+
+              {p !== 'ios' && (
+                <details class="sha" data-sha hidden>
+                  <summary>{t.sha}</summary>
+                  <dl data-sha-list></dl>
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="install" class="section ruled" aria-labelledby="install-h">
+      <div class="shell install">
+        <div class="install-head">
+          <h2 id="install-h" class="h2" data-reveal>{t.install.heading}</h2>
+          <p class="lead" data-reveal style="--i:1">{t.install.lead}</p>
+        </div>
+        <div class="steps">
+          <div class="step" data-reveal>
+            <h3 class="h3"><span set:html={icons.macos} />{t.names.macos}</h3>
+            <p>{t.install.steps.macos}</p>
+          </div>
+          <div class="step" data-reveal>
+            <h3 class="h3"><span set:html={icons.windows} />{t.names.windows}</h3>
+            <p>{t.install.steps.windows}</p>
+          </div>
+          <div class="step" data-reveal>
+            <h3 class="h3"><span set:html={icons.linux} />{t.names.linux}</h3>
+            <p>{t.install.steps.linux}</p>
+            <pre><code>sudo apt install ./OpenWeir-*.deb
+sudo dnf install ./OpenWeir-*.rpm</code></pre>
+          </div>
+          <div class="step" data-reveal>
+            <h3 class="h3"><span set:html={icons.android} />{t.names.android}</h3>
+            <p>{t.install.steps.android}</p>
+          </div>
+          <div class="step" id="openwrt-install" data-reveal>
+            <h3 class="h3"><span set:html={icons.openwrt} />{t.names.openwrt}</h3>
+            <p>{t.install.steps.openwrt}</p>
+            <pre><code>opkg install ./luci-app-openweir_*.ipk                           # 23.05 / 24.10
+apk add --no-network --allow-untrusted ./luci-app-openweir-*.apk  # 25.12</code></pre>
+            <p>{t.install.steps.openwrtAfter}</p>
+          </div>
+          <div class="step" id="verify" data-reveal>
+            <h3 class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>{t.install.check}</h3>
+            <p>{t.install.checkText}</p>
+            <pre><code>shasum -a 256 OpenWeir-*.dmg     # {t.install.checkCmds.macos}
+Get-FileHash .\OpenWeir-*.msi    # {t.install.checkCmds.windows}
+sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="source-h">
+      <div class="shell">
+        <div class="card source">
+          <div class="source-copy">
+            <h2 id="source-h" class="h2" data-reveal>{t.source.heading}</h2>
+            <p class="muted" data-reveal style="--i:1">{t.source.text}</p>
+            <a class="more" href={`${b}/guide/getting-started/`} data-reveal style="--i:2">{t.source.guide} →</a>
+          </div>
+          <ul class="repos">
+            {[
+              { repo: 'app-native', href: APP_REPO, label: t.source.app },
+              { repo: 'openwrt', href: ROUTER_REPO, label: t.source.router },
+            ].map((r, i) => (
+              <li data-reveal style={`--i:${i + 1}`}>
+                <a class="repo card-hover" href={r.href} rel="noopener">
+                  <svg class="repo-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK}/></svg>
+                  <span class="repo-text"><strong>openweir/{r.repo}</strong><span class="muted small">{r.label}</span></span>
+                  <span class="repo-star">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+                    <span class="star-label">{t.star}</span>
+                    <span class="star-count" data-stars={r.repo} hidden></span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</Site>
+
+<style>
+  .dl-hero { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+  .dl-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .dl-copy { display: grid; gap: 22px; justify-items: start; }
+  .dl-copy .lead { max-width: 540px; }
+
+  .feature { width: 100%; max-width: 540px; padding: 20px; border-color: var(--edge); box-shadow: var(--shadow); min-height: 152px; display: grid; align-items: center; }
+  .f-pick { display: grid; gap: 14px; justify-items: start; }
+  .f-device { display: grid; grid-template-columns: 48px 1fr; gap: 4px 16px; align-items: center; }
+  .f-icon { grid-row: span 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--recessed); color: var(--strong); }
+  .f-icon :global(svg) { width: 28px; height: 28px; }
+  .f-text { display: grid; gap: 2px; min-width: 0; }
+  .f-for { color: var(--subtle); font-size: 13px; }
+  .f-name { color: var(--strong); font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .f-meta { color: var(--subtle); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .f-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .f-actions :global(.btn-primary) { min-width: 200px; }
+  .f-alt { grid-column: 1 / -1; margin-top: 8px; font-size: 14px; color: var(--link); text-decoration: none; justify-self: start; }
+  .f-alt:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .f-soon { grid-column: 1 / -1; margin-top: 10px; }
+
+  .dl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; color: var(--subtle); font-variant-numeric: tabular-nums; }
+  .dl-meta a { color: var(--text); text-decoration: none; }
+  .dl-meta a:hover { color: var(--strong); text-decoration: underline; text-underline-offset: 4px; }
+  .gh-link { display: inline-flex; align-items: center; gap: 6px; }
+  .gh-link svg { width: 16px; height: 16px; }
+  .star-count { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--recessed); color: var(--strong); font-size: 12px; font-weight: 600; }
+
+  .dl-visual { position: relative; padding: 0 11% 9% 0; }
+  .d-ios { position: absolute; right: 0; bottom: 0; width: 25%; }
+
+  .sec-head { display: grid; gap: 14px; max-width: 720px; }
+  .plats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .plat { grid-column: span 2; display: flex; flex-direction: column; gap: 14px; padding: 22px; scroll-margin-top: 96px; transition: border-color .2s ease, box-shadow .25s ease; }
+  .plat:is(#android, #ios) { grid-column: span 3; }
+  .plat#openwrt { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); grid-template-rows: auto auto 1fr; gap: 14px clamp(24px, 4vw, 56px); align-items: start; }
+  #openwrt .plat-head, #openwrt .req { grid-column: 1; }
+  #openwrt .router { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  #openwrt .router-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  #openwrt .hint { grid-column: 1 / -1; margin-top: -4px; }
+  #openwrt .router-row { grid-column: 1 / -1; }
+  #openwrt .sha { grid-column: 1; align-self: end; }
+  .plat.is-you { border-color: var(--edge); box-shadow: var(--shadow); }
+  .plat-head { display: flex; align-items: center; gap: 12px; }
+  .plat-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; background: var(--recessed); color: var(--strong); }
+  .plat-icon :global(svg) { width: 24px; height: 24px; }
+  .plat-head .h3 { flex: 1; }
+  .ver { padding: 2px 8px; border-radius: 999px; background: var(--recessed); color: var(--subtle); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .req { color: var(--subtle); font-size: 14px; }
+
+  .rows { display: grid; gap: 2px; margin-top: auto; padding-top: 4px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; margin-inline: -12px; border-radius: 8px; }
+  .row:hover { background: var(--tint); }
+  .row.is-you { background: var(--wash); }
+  .row-text { display: grid; min-width: 0; }
+  .row-name { color: var(--strong); font-weight: 500; }
+  .row-meta { color: var(--subtle); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .row-btns { display: flex; gap: 6px; flex: none; }
+  .row-btns .btn, .router-row .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+  [data-dl] :global(.btn svg) { width: 16px; height: 16px; flex: none; }
+  .btn[aria-disabled='true'] { opacity: .5; pointer-events: none; box-shadow: none; }
+
+  .soon { display: grid; gap: 8px; margin-top: auto; }
+  .soon-badge { display: inline-flex; align-items: center; gap: 8px; justify-self: start; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--recessed); color: var(--strong); font-size: 14px; font-weight: 500; }
+  .soon-badge svg { width: 16px; height: 16px; color: var(--subtle); }
+
+  .router { display: grid; gap: 12px; margin-top: auto; }
+  .router-fields { display: grid; gap: 10px; }
+  .field { display: grid; gap: 4px; font-size: 13px; color: var(--subtle); }
+  .field select { height: 36px; padding: 0 32px 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center / 16px; color: var(--text); font: inherit; font-size: 14px; appearance: none; cursor: pointer; }
+  .field select:hover { border-color: var(--edge); }
+  .hint code { font-family: var(--mono); font-size: 12px; color: var(--subtle); }
+  .router-row { margin-top: 2px; }
+
+  .sha { font-size: 13px; }
+  .sha summary { cursor: pointer; color: var(--subtle); width: max-content; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  .sha summary::-webkit-details-marker { display: none; }
+  .sha summary::before { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s ease; }
+  .sha[open] summary::before { transform: rotate(45deg); }
+  .sha summary:hover { color: var(--strong); }
+  .sha dl { display: grid; gap: 10px; margin-top: 10px; }
+  .sha :global(dt) { color: var(--text); font-weight: 500; word-break: break-all; }
+  .sha :global(dd) { display: flex; align-items: flex-start; gap: 8px; }
+  .sha :global(dd code) { flex: 1; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--subtle); word-break: break-all; }
+  .sha :global(.copy) { flex: none; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--base); color: var(--text); font-size: 12px; cursor: pointer; }
+  .sha :global(.copy:hover) { border-color: var(--edge); }
+
+  .install { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .install-head { display: grid; gap: 14px; position: sticky; top: 104px; }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
+  .step { display: grid; gap: 10px; align-content: start; }
+  .step .h3 { display: flex; align-items: center; gap: 10px; }
+  .step .h3 :global(svg) { width: 20px; height: 20px; color: var(--strong); }
+  .step p { color: var(--text); }
+  #openwrt-install, #verify { grid-column: 1 / -1; }
+  pre { margin: 0; padding: 14px 16px; border-radius: 8px; background: var(--recessed); overflow-x: auto; }
+  pre code { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--strong); white-space: pre; }
+
+  .source { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(24px, 4vw, 48px); background: var(--elevated); }
+  .source-copy { display: grid; gap: 14px; justify-items: start; }
+  .source-copy p { max-width: 52ch; font-size: 16px; }
+  .repos { display: grid; gap: 10px; }
+  .repo { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--base); color: var(--text); text-decoration: none; }
+  .repo-mark { width: 28px; height: 28px; flex: none; color: var(--strong); }
+  .repo-text { display: grid; flex: 1; min-width: 0; }
+  .repo-text strong { color: var(--strong); font-weight: 600; }
+  .repo-star { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 500; flex: none; }
+  .repo-star svg { width: 15px; height: 15px; }
+  .repo:hover .repo-star { border-color: var(--edge); }
+
+  @media (max-width: 1080px) {
+    .plats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plat, .plat:is(#android, #ios) { grid-column: span 1; }
+    .plat#openwrt { grid-column: span 1; display: flex; align-items: stretch; }
+    #openwrt .router { margin-top: auto; }
+    #openwrt .router-fields { grid-template-columns: 1fr; }
+    #openwrt .sha { align-self: auto; }
+  }
+  @media (max-width: 900px) {
+    .dl-grid, .install, .source { grid-template-columns: 1fr; }
+    .dl-visual { max-width: 560px; }
+    .install-head { position: static; }
+  }
+  @media (max-width: 640px) {
+    .plats, .steps { grid-template-columns: 1fr; }
+    .feature { padding: 16px; }
+    .f-actions .btn { flex: 1; }
+    .f-actions :global(.btn-primary) { min-width: 0; }
+    .repo-text .small, .repo-star .star-label { display: none; }
+  }
+</style>
+
+<script>
+  import { releases, type Releases, type FileInfo } from '../scripts/releases';
+
+  interface Featured {
+    platform: string;
+    name: string;
+    button: string;
+    files: { key: string; format: string }[];
+    other?: { id: string; text: string; href: string };
+  }
+  const data = JSON.parse(document.getElementById('dl-data')!.textContent!) as {
+    lang: string;
+    featured: Record<string, Featured>;
+    icons: Record<string, string>;
+    ios: { name: string; status: string };
+    version: string;
+    unavailable: string;
+    copy: string;
+    copied: string;
+  };
+  const lang = data.lang;
+  const mb = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const size = (n: number) => `${mb.format(n / 1e6)} MB`;
+  const day = new Intl.DateTimeFormat(lang, { dateStyle: 'medium' });
+  const download = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>';
+
+  /** The visitor's system and architecture, as a row id such as macos-arm64; 'ios' or null. */
+  async function detect(): Promise<string | null> {
+    const ua = navigator.userAgent;
+    const uad = (navigator as Navigator & { userAgentData?: { getHighEntropyValues(h: string[]): Promise<{ architecture?: string }> } }).userAgentData;
+    let os: string | null = null;
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    if (/Windows/.test(ua)) os = 'windows';
+    else if (/Macintosh|Mac OS X/.test(ua)) os = 'macos';
+    else if (/Linux|X11/.test(ua) && !/CrOS/.test(ua)) os = 'linux';
+    if (!os) return null;
+    let arch: string | null = null;
+    try {
+      const v = await uad?.getHighEntropyValues(['architecture']);
+      if (v?.architecture === 'arm') arch = 'arm64';
+      else if (v?.architecture === 'x86') arch = 'x64';
+    } catch {}
+    if (!arch && /aarch64|arm64|armv8/i.test(ua)) arch = 'arm64';
+    if (!arch && os === 'macos') {
+      // Safari and Firefox report every Mac as Intel; the GPU name tells them apart where it is exposed.
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+        const gpu = ext ? String(gl!.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+        arch = /Intel|AMD|Radeon/i.test(gpu) ? 'x64' : 'arm64';
+      } catch {
+        arch = 'arm64';
+      }
+    }
+    return `${os}-${arch ?? 'x64'}`;
+  }
+
+  function fileFor(rel: Releases | null, key: string): FileInfo | undefined {
+    return rel?.['app-native'].files[key];
+  }
+
+  function button(href: string, label: string, primary: boolean) {
+    const a = document.createElement('a');
+    a.className = `btn btn-lg ${primary ? 'btn-primary' : 'btn-secondary'}`;
+    a.href = href;
+    a.innerHTML = download;
+    a.append(label);
+    return a;
+  }
+
+  function feature(id: string | null, rel: Releases | null) {
+    const box = document.querySelector<HTMLElement>('[data-f-device]')!;
+    const generic = document.querySelector<HTMLElement>('[data-f-generic]')!;
+    const icon = box.querySelector<HTMLElement>('[data-f-icon]')!;
+    const name = box.querySelector<HTMLElement>('[data-f-name]')!;
+    const meta = box.querySelector<HTMLElement>('[data-f-meta]')!;
+    const actions = box.querySelector<HTMLElement>('[data-f-actions]')!;
+    const alt = box.querySelector<HTMLAnchorElement>('[data-f-alt]')!;
+    if (!id) return;
+    if (id === 'ios') {
+      icon.innerHTML = data.icons.ios;
+      name.textContent = data.ios.name;
+      meta.textContent = data.ios.status;
+      document.getElementById('ios')?.classList.add('is-you');
+    } else {
+      const f = data.featured[id];
+      if (!f) return;
+      const rpm = /Fedora|Red Hat|CentOS|SUSE/i.test(navigator.userAgent);
+      const files = [...f.files].sort((a, b) => (rpm ? Number(b.format === 'RPM') - Number(a.format === 'RPM') : 0));
+      const first = fileFor(rel, files[0].key);
+      if (rel && !first) return;
+      icon.innerHTML = data.icons[f.platform];
+      name.textContent = f.name;
+      meta.textContent = [files.map((x) => x.format).join(' · '), first && size(first.size), first && data.version.replace('{v}', first.version)].filter(Boolean).join(' · ');
+      actions.replaceChildren(...files.map((x, i) => button(`/dl/app-native/latest/${x.key}`, files.length > 1 ? `${i === 0 ? f.button : ''} .${x.format.toLowerCase()}`.trim() : f.button, i === 0)));
+      if (f.other && (!rel || fileFor(rel, data.featured[f.other.id].files[0].key))) {
+        alt.textContent = f.other.text;
+        alt.href = f.other.href;
+        alt.hidden = false;
+      }
+      document.getElementById(f.platform)?.classList.add('is-you');
+      document.querySelector(`[data-row="${id}"]`)?.classList.add('is-you');
+      document.querySelector(`[data-row="${id}"] .btn`)?.classList.replace('btn-secondary', 'btn-primary');
+    }
+    generic.hidden = true;
+    box.hidden = false;
+  }
+
+  function shaList(card: HTMLElement, files: FileInfo[]) {
+    const details = card.querySelector<HTMLDetailsElement>('[data-sha]');
+    const list = card.querySelector<HTMLElement>('[data-sha-list]');
+    if (!details || !list) return;
+    const withSha = files.filter((f) => f.sha256);
+    list.replaceChildren(...withSha.flatMap((f) => {
+      const dt = document.createElement('dt');
+      dt.textContent = f.name;
+      const dd = document.createElement('dd');
+      const code = document.createElement('code');
+      code.textContent = f.sha256!;
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'copy';
+      copy.textContent = data.copy;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(f.sha256!);
+          copy.textContent = data.copied;
+          setTimeout(() => (copy.textContent = data.copy), 1600);
+        } catch {}
+      });
+      dd.append(code, copy);
+      return [dt, dd];
+    }));
+    details.hidden = withSha.length === 0;
+  }
+
+  function fill(rel: Releases) {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-ver]')) {
+      const r = rel[el.dataset.ver as keyof Releases]?.release;
+      if (r) { el.textContent = r.version; el.hidden = false; }
+    }
+    const app = rel['app-native'].release;
+    const stamp = document.querySelector<HTMLElement>('[data-release]');
+    if (app && stamp) {
+      stamp.textContent = `${data.version.replace('{v}', app.version)} · ${day.format(new Date(app.published))}`;
+      stamp.hidden = false;
+      document.querySelector<HTMLAnchorElement>('[data-notes]')!.href = app.notes;
+    }
+
+    for (const card of document.querySelectorAll<HTMLElement>('[data-platform]')) {
+      const used: FileInfo[] = [];
+      for (const row of card.querySelectorAll<HTMLElement>('[data-row]')) {
+        const parts: string[] = [];
+        let any = false;
+        for (const a of row.querySelectorAll<HTMLAnchorElement>('[data-file]')) {
+          const f = fileFor(rel, a.dataset.file!);
+          if (f) {
+            any = true;
+            used.push(f);
+            if (!parts.length || row.querySelectorAll('[data-file]').length === 1) parts.push(size(f.size));
+          } else {
+            a.setAttribute('aria-disabled', 'true');
+            a.removeAttribute('href');
+          }
+        }
+        const meta = row.querySelector<HTMLElement>('[data-row-meta]')!;
+        const formats = [...row.querySelectorAll<HTMLElement>('[data-file]')].map((a) => a.dataset.file!.split('.').pop()!.toUpperCase());
+        meta.textContent = any ? [formats.join(' · '), ...parts].join(' · ') : data.unavailable;
+      }
+      if (card.dataset.platform !== 'openwrt') shaList(card, used);
+    }
+    router(rel);
+  }
+
+  function router(rel: Releases) {
+    const box = document.querySelector<HTMLElement>('[data-router]');
+    const repo = rel.openwrt;
+    if (!box || !repo?.release) return;
+    const fields = box.querySelector<HTMLElement>('[data-router-fields]')!;
+    const ext = box.querySelector<HTMLSelectElement>('[data-router-ext]')!;
+    const arch = box.querySelector<HTMLSelectElement>('[data-router-arch]')!;
+    const link = box.querySelector<HTMLAnchorElement>('[data-router-link]')!;
+    const name = box.querySelector<HTMLElement>('[data-router-name]')!;
+    const meta = box.querySelector<HTMLElement>('[data-router-meta]')!;
+    const card = box.closest<HTMLElement>('[data-platform]')!;
+    const archs = (e: string) => Object.keys(repo.files)
+      .map((k) => k.match(new RegExp(`^luci-app-openweir_(.+)\\.${e}$`))?.[1])
+      .filter((a): a is string => !!a)
+      .sort();
+    const update = () => {
+      const list = archs(ext.value);
+      const keep = arch.value || 'aarch64_cortex-a53';
+      arch.replaceChildren(...list.map((a) => new Option(a, a, false, a === keep)));
+      const key = `luci-app-openweir_${arch.value}.${ext.value}`;
+      const f = repo.files[key];
+      if (!f) return;
+      link.href = `/dl/openwrt/latest/${key}`;
+      name.textContent = arch.value;
+      meta.textContent = `.${ext.value.toUpperCase()} · ${size(f.size)}`;
+      shaList(card, [f]);
+    };
+    ext.addEventListener('change', update);
+    arch.addEventListener('change', update);
+    update();
+    fields.hidden = false;
+  }
+
+  Promise.all([detect(), releases()]).then(([id, rel]) => {
+    feature(id, rel);
+    if (rel) fill(rel);
+  });
+</script>

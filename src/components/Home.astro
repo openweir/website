@@ -117,7 +117,7 @@ const productIcon: Record<string, string> = { panel: 'panel', nodes: 'node', app
       <ul class="tiles">
         {tiles.map((p, i) => (
           <li data-reveal style={`--i:${i}`}>
-            <a class="card card-hover tile" href={`${b}/download/`}>
+            <a class="card card-hover tile" href={`${b}/download/#${p}`}>
               <span class="tile-icon" set:html={(platforms as Record<string, string>)[p]} />
               <span>{h.platforms.names[p]}</span>
             </a>

@@ -5,7 +5,7 @@ description: What the OpenWeir apps send, to whom, and what they keep on your de
 
 **Effective 15 December 2026.**
 
-This policy covers the OpenWeir apps for iPhone, iPad, Mac, Windows, Linux and OpenWrt routers. The website openweir.org sets no cookies and runs no analytics.
+This policy covers the OpenWeir apps for iPhone, iPad, Mac, Windows, Linux and OpenWrt routers. The website openweir.org sets no cookies and runs no analytics. Its downloads are copies of the apps’ public GitHub releases, delivered through Cloudflare; OpenWeir keeps no record of who downloads what.
 
 ## In short
 

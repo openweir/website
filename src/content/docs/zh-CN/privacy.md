@@ -6,7 +6,7 @@ description: OpenWeir 应用会发送什么、发给谁，以及在你的设备�
 
 **2026 年 12 月 15 日起生效。**
 
-本政策适用于 iPhone、iPad、Mac、Windows、Linux 和 OpenWrt 路由器上的 OpenWeir 应用。openweir.org 网站不设 Cookie，也不做统计。
+本政策适用于 iPhone、iPad、Mac、Windows、Linux 和 OpenWrt 路由器上的 OpenWeir 应用。openweir.org 网站不设 Cookie，也不做统计。网站上的下载文件取自应用在 GitHub 上公开发布的版本，经 Cloudflare 分发；OpenWeir 不记录谁下载了什么。
 
 ## 简要说明
 
