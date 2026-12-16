@@ -2,7 +2,7 @@
 title: Support, content and staff
 description: Tickets, announcements, help centre, staff roles and logs.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 ## Tickets

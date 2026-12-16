@@ -40,7 +40,7 @@ Official groups are read-only. **Copy as local rule group** makes an editable co
 - paste the rules: one per line, a JSON object with a `rules` array, or a YAML `payload:` list. Up to 768 KiB and 20,000 entries; `#` comments are kept.
 - set an **Upstream URL**: an `https://` address on `raw.githubusercontent.com`, `cdn.jsdelivr.net`, `fastly.jsdelivr.net`, `testingcf.jsdelivr.net` or `ghproxy.net`, synced daily and read-only.
 
-Rule types are `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `DOMAIN-REGEX`, `IP-CIDR`, `IP-CIDR6`, `GEOIP`, `GEOSITE`, `PROCESS-NAME` and `DST-PORT`. New groups go ahead of the official ones; drag them in **Rule order** to change that.
+How to write the rules, and which ones each client can use, is in [Template and rule syntax](/operate/template-syntax/#rules). New groups go ahead of the official ones; drag them in **Rule order** to change that.
 
 ### Rule links
 
@@ -80,22 +80,13 @@ The OpenWeir apps identify themselves as `OpenWeir/<version>`, which the OpenWei
 **Add template** starts from a preset (**Start from template**) or a **Custom body**; **Duplicate template** copies one. A template has:
 
 - a name
-- a body in [Liquid](https://shopify.github.io/liquid/), up to 128 KiB
+- a body in [Liquid](https://liquidjs.com/), up to 131,072 characters
 - a format: text, YAML or JSON
 - the content type and file name sent with it
 - up to 32 User-Agent patterns: case-insensitive regular expressions
 - a priority from −1000 to 1000
 
-The body can use these variables:
-
-- `nodes`
-- `user`
-- `site`
-- `routing`, with ready-made `routing.mihomo`, `routing.singbox`, `routing.surge`, `routing.loon`, `routing.quanx`, `routing.shadowrocket` and `routing.openweir`
-- `params`
-- `client`
-
-`include`, `render` and `layout` tags and unknown variables are refused. **Preview delivery** shows the output for a user before you save. The OpenWeir preset and the current default template cannot be deleted.
+The body uses six variables: `nodes`, `user`, `site`, `routing`, `params` and `client`. Their fields, the filters and worked examples are in [Template and rule syntax](/operate/template-syntax/#subscription-templates). **Preview delivery** shows the output for a user before you save. The OpenWeir preset and the current default template cannot be deleted.
 
 ### Link parameters
 

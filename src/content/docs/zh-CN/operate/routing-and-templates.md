@@ -41,7 +41,7 @@ sidebar:
 - 粘贴规则：每行一条、带 `rules` 数组的 JSON，或 YAML 的 `payload:` 列表。最多 768 KiB、20,000 条，`#` 注释会保留。
 - 填写 **上游链接**：`raw.githubusercontent.com`、`cdn.jsdelivr.net`、`fastly.jsdelivr.net`、`testingcf.jsdelivr.net` 或 `ghproxy.net` 上的 `https://` 地址，每天同步，只读。
 
-规则类型有 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-REGEX`、`IP-CIDR`、`IP-CIDR6`、`GEOIP`、`GEOSITE`、`PROCESS-NAME` 和 `DST-PORT`。新建的规则组排在官方规则组之前，在 **规则排序** 里拖动可以调整。
+规则怎么写、各客户端能用哪些，见[模板与规则语法](/zh-CN/operate/template-syntax/#规则)。新建的规则组排在官方规则组之前，在 **规则排序** 里拖动可以调整。
 
 ### 规则链接
 
@@ -81,22 +81,13 @@ OpenWeir 应用的 User-Agent 以 `OpenWeir/<版本>` 开头，正好命中 Open
 **添加模板** 可以从预置模板开始（**起始模板**），也可以用 **自定义正文**；**复制为新模板** 复制一份已有的。一个模板包括：
 
 - 名称
-- 用 [Liquid](https://shopify.github.io/liquid/) 写的正文，最多 128 KiB
+- 用 [Liquid](https://liquidjs.com/) 写的正文，最多 131,072 个字符
 - 格式：文本、YAML 或 JSON
 - 随它发送的内容类型和文件名
 - 最多 32 条 User-Agent 匹配规则：不区分大小写的正则表达式
 - 优先级，范围 −1000 到 1000
 
-正文里可以用这些变量：
-
-- `nodes`
-- `user`
-- `site`
-- `routing`，含现成的 `routing.mihomo`、`routing.singbox`、`routing.surge`、`routing.loon`、`routing.quanx`、`routing.shadowrocket` 和 `routing.openweir`
-- `params`
-- `client`
-
-不允许 `include`、`render`、`layout` 标签和未知变量。**预览交付结果** 在保存前显示某个用户会收到的内容。OpenWeir 模板和当前的默认模板不能删除。
+正文使用六个变量：`nodes`、`user`、`site`、`routing`、`params` 和 `client`。它们的字段、过滤器和完整例子见[模板与规则语法](/zh-CN/operate/template-syntax/#订阅模板)。**预览交付结果** 在保存前显示某个用户会收到的内容。OpenWeir 模板和当前的默认模板不能删除。
 
 ### 链接参数
 
