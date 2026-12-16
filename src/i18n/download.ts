@@ -136,7 +136,8 @@ const zh: Copy = {
   seeAll: '全部平台',
   forYou: '适合这台设备',
   downloadFor: (name: string) => `下载 ${name} 版`,
-  alsoFor: (label: string) => `改为下载${label}版`,
+  // A space only where Chinese meets Latin: 改为下载 Intel 版, 改为下载 Apple 芯片版
+  alsoFor: (label: string) => `改为下载${/^[A-Za-z0-9]/.test(label) ? ' ' : ''}${label}${/[A-Za-z0-9]$/.test(label) ? ' ' : ''}版`,
   version: (v: string) => `版本 ${v}`,
   released: '发布于',
   notes: '更新说明',
