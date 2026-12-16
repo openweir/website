@@ -3,7 +3,7 @@ slug: zh-CN/operate/support-and-staff
 title: 支持、内容与员工
 description: 工单、公告、帮助中心、员工角色和日志。
 sidebar:
-  order: 6
+  order: 7
 ---
 
 ## 工单

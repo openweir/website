@@ -12,7 +12,7 @@ sidebar:
 
 - **节点规则**：哪些套餐和用户能看到哪些节点。预置规则让所有套餐看到全部节点，可以按套餐收窄
 - **固定分配**：把用户固定到特定服务器，每台服务器有名额上限
-- **分流策略**：客户的客户端收到的分流
+- **分流策略**：客户的客户端收到的分流，见[分流与订阅模板](/zh-CN/operate/routing-and-templates/)
 - **订阅模板**：每种客户端格式收到的配置，可以修改
 - **订阅预览**：查看某个用户在某个客户端上收到的确切内容
 
@@ -20,7 +20,7 @@ sidebar:
 
 ## 格式
 
-面板根据请求的客户端，或链接里的 `?target=`，选择格式：
+面板根据请求的客户端，或链接里带模板 ID 的 `?target=`，选择格式（[怎么选模板](/zh-CN/operate/routing-and-templates/#请求用哪个模板)）：
 
 - Clash 和 mihomo（Stash 也用它）
 - sing-box 1.12 及以上
@@ -32,7 +32,7 @@ sidebar:
 
 ## 一键导入
 
-用户端提供按钮，直接打开 OpenWeir、Clash Verge Rev 和 Clash Party、Shadowrocket、Surge、Stash、sing-box 和 Hiddify，并填好订阅。
+用户端提供按钮，直接打开 OpenWeir、Clash Verge Rev 和 Clash Party、Shadowrocket、Surge、Stash、sing-box 和 Hiddify，并填好订阅。客户的订阅可用且有链接，并且客户端以这些名称之一出现在你的客户端下载列表里（设置 → 站点设置 → 客户端下载）时，才会显示对应按钮。OpenWeir 的按钮打开一个带你站点名称的 [`openweir://install-config` 链接](/zh-CN/guide/links/)。
 
 ## 客户的订阅
 

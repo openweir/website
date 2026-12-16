@@ -17,11 +17,11 @@ A subscription is a list of servers and rules. You can have several and switch b
 | A website | Tap a one-click import button; links that start with `openweir://`, `clash://`, `mihomo://` or `clashmeta://` open the app with the link filled in |
 | A file | Subscriptions → Add → import a file |
 
-The app shows the name and source and asks before it downloads.
+The app fills in the link and downloads nothing until you choose **Import**. Web pages and other apps can open it this way too; see [Links and URL schemes](/guide/links/).
 
 ## Updating
 
-Subscriptions update on their own, every 12 hours by default or as the provider suggests, while the app is open. To update now, open the subscription's menu and choose **Update**. Subscriptions from a signed-in provider also sync your plan, usage and renewal date at least every 30 minutes.
+Subscriptions update on their own while the app is open. The add screen sets every 6 hours; choose another interval there. A provider can suggest its own. To update now, open the subscription's menu and choose **Update**. Subscriptions from a signed-in provider also sync your plan, usage and renewal date at least every 30 minutes.
 
 ## Usage and renewal
 
