@@ -1,0 +1,1328 @@
+{
+  "app-native": {
+    "stars": 0,
+    "releases": [
+      {
+        "tag": "v1.1.0",
+        "version": "1.1.0",
+        "prerelease": false,
+        "published": "2026-12-16T11:33:41Z",
+        "page": "https://github.com/openweir/app-native/releases/tag/v1.1.0",
+        "assets": [
+          {
+            "id": 890383542,
+            "name": "latest.json",
+            "size": 1603,
+            "sha256": "698aa05b037991a5622b83e5dc1e59f7a9e30c180b8eb7d4e9440694a6fb1699",
+            "updated": "2026-12-16T12:30:58Z"
+          },
+          {
+            "id": 890383462,
+            "name": "latest.json.sig",
+            "size": 89,
+            "sha256": "d9adbc28567120d049b6274361dd1e6e6a8a7bdeba4485b2fb7018fc4e495c22",
+            "updated": "2026-12-16T12:30:57Z"
+          },
+          {
+            "id": 890240698,
+            "name": "OpenWeir-1.1.0-android.aab",
+            "size": 255082744,
+            "sha256": "1fc6be16f4d2bff84c33f985b22e25aa5208a7049e88c493edb4510973e22987",
+            "updated": "2026-12-16T11:53:29Z"
+          },
+          {
+            "id": 890240696,
+            "name": "OpenWeir-1.1.0-android.apk",
+            "size": 332138125,
+            "sha256": "c582fbd97cd33e9f360a800002a081dc30bae1ceee77a29ea76c4d4575fdd94c",
+            "updated": "2026-12-16T11:53:33Z"
+          },
+          {
+            "id": 890204703,
+            "name": "OpenWeir-1.1.0-linux-aarch64.tar.gz",
+            "size": 90626851,
+            "sha256": "6c185b72c5d8a16e89fb3571a7b7e4083019c54bf01d343001776ae15ed10192",
+            "updated": "2026-12-16T11:43:49Z"
+          },
+          {
+            "id": 890204699,
+            "name": "OpenWeir-1.1.0-linux-arm64.deb",
+            "size": 44943254,
+            "sha256": "9315556a7dfe26241fadb2d475bf977f4f8f379800fa48f3011b1c69e8abde46",
+            "updated": "2026-12-16T11:43:53Z"
+          },
+          {
+            "id": 890204695,
+            "name": "OpenWeir-1.1.0-linux-arm64.rpm",
+            "size": 46088091,
+            "sha256": "ca939f6e4cba0492dd7ca1b255cedb89f59ac5dc0ce4ef5364c73cf196205fe6",
+            "updated": "2026-12-16T11:43:47Z"
+          },
+          {
+            "id": 890215367,
+            "name": "OpenWeir-1.1.0-linux-x64.deb",
+            "size": 48369372,
+            "sha256": "0492406d1fd87074156f868f067855a2a684efd5ecdc56bfd608d4905990f05d",
+            "updated": "2026-12-16T11:46:36Z"
+          },
+          {
+            "id": 890215355,
+            "name": "OpenWeir-1.1.0-linux-x64.rpm",
+            "size": 49807609,
+            "sha256": "3cdd2c461fc309529ce33c770185b3826d6fe7ff2ebb153ef3cf5b0f2298acaf",
+            "updated": "2026-12-16T11:46:36Z"
+          },
+          {
+            "id": 890215370,
+            "name": "OpenWeir-1.1.0-linux-x86_64.tar.gz",
+            "size": 97916882,
+            "sha256": "e46717ed9f65df35627981595cfce7e589aed76c3678e54f99999849b0ddb50a",
+            "updated": "2026-12-16T11:46:38Z"
+          },
+          {
+            "id": 890261077,
+            "name": "OpenWeir-1.1.0-macos-arm64.dmg",
+            "size": 47985638,
+            "sha256": "9f5a081afd46188aa3fb000428ab57f9386c4f813e7ebc8970943dae3de1ae46",
+            "updated": "2026-12-16T11:58:50Z"
+          },
+          {
+            "id": 890378329,
+            "name": "OpenWeir-1.1.0-macos-x64.dmg",
+            "size": 53629267,
+            "sha256": "31dee23b288d5215573ebb73b38815bb7c559f79fadf74c3e04ca176b1fa045a",
+            "updated": "2026-12-16T12:29:51Z"
+          },
+          {
+            "id": 890263600,
+            "name": "OpenWeir-1.1.0-windows-aarch64.zip",
+            "size": 36204706,
+            "sha256": "033f53839909a4cfba951d39733f017f0de63275a98710be8257ecc137628bda",
+            "updated": "2026-12-16T11:59:32Z"
+          },
+          {
+            "id": 890263579,
+            "name": "OpenWeir-1.1.0-windows-arm64.msi",
+            "size": 36204544,
+            "sha256": "d7209523738f1c76d84c297e17a9c000183c23e16f47cbd1e0babce04782f693",
+            "updated": "2026-12-16T11:59:33Z"
+          },
+          {
+            "id": 890276474,
+            "name": "OpenWeir-1.1.0-windows-x64.msi",
+            "size": 41070592,
+            "sha256": "84b0dd379ed5fedf866b90a9bc293e825082975fbfd81167093cdc1112547797",
+            "updated": "2026-12-16T12:02:43Z"
+          },
+          {
+            "id": 890276470,
+            "name": "OpenWeir-1.1.0-windows-x86_64.zip",
+            "size": 41070750,
+            "sha256": "c8270ff80b86d752446ef33c2e9ef330b5af99ead3a8d849d570fa1be9b25024",
+            "updated": "2026-12-16T12:02:42Z"
+          },
+          {
+            "id": 890261056,
+            "name": "OpenWeir-for-Mac-1.1.0-macos-aarch64.tar.gz",
+            "size": 42983073,
+            "sha256": "5fa1e921d704768be3baf2dd5b736ce241ec4e5883f25afea13419c8fada81a2",
+            "updated": "2026-12-16T11:58:51Z"
+          },
+          {
+            "id": 890378320,
+            "name": "OpenWeir-for-Mac-1.1.0-macos-x86_64.tar.gz",
+            "size": 47832973,
+            "sha256": "778a83cda440b0eede50897b974b959395322e118c3f12b80e13f1bd6a227423",
+            "updated": "2026-12-16T12:29:40Z"
+          }
+        ]
+      },
+      {
+        "tag": "v1.0.0",
+        "version": "1.0.0",
+        "prerelease": false,
+        "published": "2026-12-15T22:26:55Z",
+        "page": "https://github.com/openweir/app-native/releases/tag/v1.0.0",
+        "assets": [
+          {
+            "id": 887662320,
+            "name": "latest.json",
+            "size": 1603,
+            "sha256": "a08415893e9e1c08b131ca3ccb8651a4d8837f97ebafa6333817e6fdeace9011",
+            "updated": "2026-12-15T23:27:54Z"
+          },
+          {
+            "id": 887662265,
+            "name": "latest.json.sig",
+            "size": 89,
+            "sha256": "bb4f938aeb729f3ab4a9373027f35b916ba5fffc83056504efd081fbfc4723e3",
+            "updated": "2026-12-15T23:27:52Z"
+          },
+          {
+            "id": 887512049,
+            "name": "OpenWeir-1.0.0-android.aab",
+            "size": 255444082,
+            "sha256": "71f50d5b9542e83be6234b6c4f6c31a4ab1f203130256590408af82b75d1c14c",
+            "updated": "2026-12-15T22:45:42Z"
+          },
+          {
+            "id": 887512050,
+            "name": "OpenWeir-1.0.0-android.apk",
+            "size": 332659633,
+            "sha256": "6a1320e793b2fd47e80b59e3650c2a91e7980432aa584d4a07bfefc980daed79",
+            "updated": "2026-12-15T22:45:52Z"
+          },
+          {
+            "id": 887502728,
+            "name": "OpenWeir-1.0.0-linux-aarch64.tar.gz",
+            "size": 90232888,
+            "sha256": "41fcd07b0948f7b0af7f13506c31ab9b821e824667d20231915b916fea3d734f",
+            "updated": "2026-12-15T22:42:42Z"
+          },
+          {
+            "id": 887502730,
+            "name": "OpenWeir-1.0.0-linux-arm64.deb",
+            "size": 44755254,
+            "sha256": "e3e5ae399f3e698e8da24c7a5e86a2e93ec6d0f5e71dd1538c05705992d7ec21",
+            "updated": "2026-12-15T22:42:45Z"
+          },
+          {
+            "id": 887502731,
+            "name": "OpenWeir-1.0.0-linux-arm64.rpm",
+            "size": 45946854,
+            "sha256": "e564d90862bcca7fa4c024bd9be30795309acd7d0714d3bdc61c1082efbec4a3",
+            "updated": "2026-12-15T22:42:41Z"
+          },
+          {
+            "id": 887500347,
+            "name": "OpenWeir-1.0.0-linux-x64.deb",
+            "size": 48171874,
+            "sha256": "927e460c3c83dd20a4e36541a7947d33606ffa383ac3b01817ef460078ad6fde",
+            "updated": "2026-12-15T22:42:01Z"
+          },
+          {
+            "id": 887500348,
+            "name": "OpenWeir-1.0.0-linux-x64.rpm",
+            "size": 49628313,
+            "sha256": "db553829d03df2b5c672970c04ee2bbe721e41bdde0fd4bb1e5186c1f7296b85",
+            "updated": "2026-12-15T22:42:01Z"
+          },
+          {
+            "id": 887500345,
+            "name": "OpenWeir-1.0.0-linux-x86_64.tar.gz",
+            "size": 97485260,
+            "sha256": "bf53905fa7b8ad4a00e9f09e213f16af2e33f9eecb24577220257b20c7e1f9b4",
+            "updated": "2026-12-15T22:42:03Z"
+          },
+          {
+            "id": 887613627,
+            "name": "OpenWeir-1.0.0-windows-aarch64.zip",
+            "size": 36016290,
+            "sha256": "99168f35083915f8f89c9dac49b91f3938cf6fcfbe5b247db0bbb261ca13194c",
+            "updated": "2026-12-15T23:14:24Z"
+          },
+          {
+            "id": 887613626,
+            "name": "OpenWeir-1.0.0-windows-arm64.msi",
+            "size": 36016128,
+            "sha256": "6f613a315f2cb3ffbbd963813a5a08054cd7f4b4880423d24f555ed4de526d85",
+            "updated": "2026-12-15T23:14:23Z"
+          },
+          {
+            "id": 887519310,
+            "name": "OpenWeir-1.0.0-windows-x64.msi",
+            "size": 40890368,
+            "sha256": "c53a92757e890a102be4bcf8b0626deb1f75d156db2d30b6602a8b67272c6f78",
+            "updated": "2026-12-15T22:47:36Z"
+          },
+          {
+            "id": 887519311,
+            "name": "OpenWeir-1.0.0-windows-x86_64.zip",
+            "size": 40890526,
+            "sha256": "be10152c0c076e52e3dacee534c10a792cf07abf5ec8c32cc9082ae3e8d58dca",
+            "updated": "2026-12-15T22:47:36Z"
+          },
+          {
+            "id": 887542625,
+            "name": "OpenWeir-for-Mac-1.0.0-macos-aarch64.tar.gz",
+            "size": 42897995,
+            "sha256": "88932e65df3e33276973e968cefa3e1205fe2f3392bba5dd49c7b4f681e03c76",
+            "updated": "2026-12-15T22:54:33Z"
+          },
+          {
+            "id": 887655063,
+            "name": "OpenWeir-for-Mac-1.0.0-macos-x86_64.tar.gz",
+            "size": 47730948,
+            "sha256": "6772512df8daff9b4bb6fe05ef8343025b5e714e9c72605b721e8668656cd127",
+            "updated": "2026-12-15T23:25:44Z"
+          }
+        ]
+      }
+    ]
+  },
+  "openwrt": {
+    "stars": 1,
+    "releases": [
+      {
+        "tag": "v1.7.1",
+        "version": "1.7.1",
+        "prerelease": false,
+        "published": "2026-12-12T14:25:21Z",
+        "page": "https://github.com/openweir/openwrt/releases/tag/v1.7.1",
+        "assets": [
+          {
+            "id": 870414803,
+            "name": "luci-app-openweir_1.7.1-1_aarch64_cortex-a53.ipk",
+            "size": 5243617,
+            "sha256": "57cac316bb248bf4f9a56103021c09fbd1e40f07c0c86fdc1a6e5d4760312e2f",
+            "updated": "2026-12-12T14:25:06Z"
+          },
+          {
+            "id": 870414860,
+            "name": "luci-app-openweir_1.7.1-1_aarch64_cortex-a72.ipk",
+            "size": 5243446,
+            "sha256": "ac6675062da3ab4db35ca5908f1c17e6329327955fbd1c73876b3d4ac1e8004d",
+            "updated": "2026-12-12T14:25:07Z"
+          },
+          {
+            "id": 870414916,
+            "name": "luci-app-openweir_1.7.1-1_aarch64_generic.ipk",
+            "size": 5243612,
+            "sha256": "53995575ad9be4bb7898ebc2463563a9de70a859ed9c1c253f8bab3e33f454e5",
+            "updated": "2026-12-12T14:25:08Z"
+          },
+          {
+            "id": 870414967,
+            "name": "luci-app-openweir_1.7.1-1_arm_arm1176jzf-s_vfp.ipk",
+            "size": 5535170,
+            "sha256": "3a1b426302311934c8a4a2832ccc7b3f5e86c53997cfea44d23a2397a46c48b5",
+            "updated": "2026-12-12T14:25:09Z"
+          },
+          {
+            "id": 870415028,
+            "name": "luci-app-openweir_1.7.1-1_arm_arm926ej-s.ipk",
+            "size": 5543037,
+            "sha256": "1cffd41afe74b7061e2de4e3f356864450bb78e8b9d60b993a6a7b7dbd1d7aec",
+            "updated": "2026-12-12T14:25:10Z"
+          },
+          {
+            "id": 870415097,
+            "name": "luci-app-openweir_1.7.1-1_arm_cortex-a15_neon-vfpv4.ipk",
+            "size": 5525878,
+            "sha256": "8ff1f940599e6653e8da62d66b8639b4d2306ed6ecbfae5ef050f8db8963686e",
+            "updated": "2026-12-12T14:25:11Z"
+          },
+          {
+            "id": 870415166,
+            "name": "luci-app-openweir_1.7.1-1_arm_cortex-a7_neon-vfpv4.ipk",
+            "size": 5529107,
+            "sha256": "5de9263cd697820b16778aaa81ec310ac038158c8be030c2443b4f2bd7c5fe11",
+            "updated": "2026-12-12T14:25:12Z"
+          },
+          {
+            "id": 870415239,
+            "name": "luci-app-openweir_1.7.1-1_arm_cortex-a9_vfpv3-d16.ipk",
+            "size": 5528551,
+            "sha256": "48c48443ab58900bf9839e9e148a026844f244a224971bcf75416a1d7237d2a4",
+            "updated": "2026-12-12T14:25:13Z"
+          },
+          {
+            "id": 870415293,
+            "name": "luci-app-openweir_1.7.1-1_i386_pentium4.ipk",
+            "size": 5574682,
+            "sha256": "d6c26d5852d97cf240b7891750b43f67d2fc5be2dd3fab830fe8e2cf9e0d61e1",
+            "updated": "2026-12-12T14:25:14Z"
+          },
+          {
+            "id": 870415357,
+            "name": "luci-app-openweir_1.7.1-1_loongarch64_generic.ipk",
+            "size": 5522419,
+            "sha256": "728a3f430b9122c2b9ebfa6001e461c89d25539dfb551bdc2edabcc76f91b31c",
+            "updated": "2026-12-12T14:25:15Z"
+          },
+          {
+            "id": 870415404,
+            "name": "luci-app-openweir_1.7.1-1_mips_24kc.ipk",
+            "size": 5362037,
+            "sha256": "c9d3047e7f5689a0d0b73ae89b9aa5226f1ee22b829c00bc2c7547f46623cef4",
+            "updated": "2026-12-12T14:25:16Z"
+          },
+          {
+            "id": 870415454,
+            "name": "luci-app-openweir_1.7.1-1_mipsel_24kc.ipk",
+            "size": 5338793,
+            "sha256": "5ed1ce07861641f5cd639dc12e0f8d86d9956c2dc3c2b3c4ef066934622cc5da",
+            "updated": "2026-12-12T14:25:17Z"
+          },
+          {
+            "id": 870415494,
+            "name": "luci-app-openweir_1.7.1-1_riscv64_riscv64.ipk",
+            "size": 5424219,
+            "sha256": "1ee0db243150f6b10f1657a4cd7fed1ab5871dec03d51128332fd1feb4fb7f9a",
+            "updated": "2026-12-12T14:25:18Z"
+          },
+          {
+            "id": 870415589,
+            "name": "luci-app-openweir_1.7.1-1_x86_64.ipk",
+            "size": 5754491,
+            "sha256": "80f59beba39f66e894c9aaea80124cad394a53d741f9982b02df9f47cbcef381",
+            "updated": "2026-12-12T14:25:19Z"
+          },
+          {
+            "id": 870413920,
+            "name": "luci-app-openweir-1.7.1-r1_aarch64_cortex-a53.apk",
+            "size": 5246785,
+            "sha256": "32de2179b8a0f88cda8b4dc04c478080c7803212f6eaa377490217102e6eb102",
+            "updated": "2026-12-12T14:24:51Z"
+          },
+          {
+            "id": 870413977,
+            "name": "luci-app-openweir-1.7.1-r1_aarch64_cortex-a72.apk",
+            "size": 5246793,
+            "sha256": "85b52632eb1660f1cf88467687666e51219be5df820666f3a5db045600d8812d",
+            "updated": "2026-12-12T14:24:52Z"
+          },
+          {
+            "id": 870414047,
+            "name": "luci-app-openweir-1.7.1-r1_aarch64_generic.apk",
+            "size": 5246787,
+            "sha256": "23a179de825b9856869c4e626dbe12bd950b577ea43a21ebb9520f7cb872eba2",
+            "updated": "2026-12-12T14:24:53Z"
+          },
+          {
+            "id": 870414139,
+            "name": "luci-app-openweir-1.7.1-r1_arm_arm1176jzf-s_vfp.apk",
+            "size": 5535664,
+            "sha256": "2c1a280651dc0f7aa8c02f2f52cc342bfeb0fa74c01957a79bc92e3fef7d2b46",
+            "updated": "2026-12-12T14:24:54Z"
+          },
+          {
+            "id": 870414189,
+            "name": "luci-app-openweir-1.7.1-r1_arm_arm926ej-s.apk",
+            "size": 5545250,
+            "sha256": "6f4304c4df14bb9d0d6ad83ba83932c9b81fcbe1c601b8e3ee63db4cbc5e183e",
+            "updated": "2026-12-12T14:24:55Z"
+          },
+          {
+            "id": 870414249,
+            "name": "luci-app-openweir-1.7.1-r1_arm_cortex-a15_neon-vfpv4.apk",
+            "size": 5528979,
+            "sha256": "003a06264fdda13e46e9f0264449ea3d0a4dece4dc64ad50e9bac4b76d01dbcb",
+            "updated": "2026-12-12T14:24:56Z"
+          },
+          {
+            "id": 870414300,
+            "name": "luci-app-openweir-1.7.1-r1_arm_cortex-a7_neon-vfpv4.apk",
+            "size": 5528978,
+            "sha256": "168230f3f85bae1b8c5759aa44345eeb9e6d799d56d615c9e743b06a75eea15f",
+            "updated": "2026-12-12T14:24:57Z"
+          },
+          {
+            "id": 870414366,
+            "name": "luci-app-openweir-1.7.1-r1_arm_cortex-a9_vfpv3-d16.apk",
+            "size": 5528979,
+            "sha256": "989debfb8414a164fa814f61196e046b19979df9339d949722c92347b89a08c6",
+            "updated": "2026-12-12T14:24:58Z"
+          },
+          {
+            "id": 870414424,
+            "name": "luci-app-openweir-1.7.1-r1_i386_pentium4.apk",
+            "size": 5574822,
+            "sha256": "7404349fa79ad3ae830515dfc3b37c3e77e30f3ce2c964478af637a178b97c20",
+            "updated": "2026-12-12T14:24:59Z"
+          },
+          {
+            "id": 870414478,
+            "name": "luci-app-openweir-1.7.1-r1_loongarch64_generic.apk",
+            "size": 5526748,
+            "sha256": "b6e240378fbc1ae263e522a5469066ec1c17672a020e2f1069a32dfe52d54235",
+            "updated": "2026-12-12T14:25:00Z"
+          },
+          {
+            "id": 870414540,
+            "name": "luci-app-openweir-1.7.1-r1_mips_24kc.apk",
+            "size": 5363576,
+            "sha256": "cd4544c915aed44d49805185a987c0eb41206dfa33fe96448d47f67ef29f6f39",
+            "updated": "2026-12-12T14:25:01Z"
+          },
+          {
+            "id": 870414598,
+            "name": "luci-app-openweir-1.7.1-r1_mipsel_24kc.apk",
+            "size": 5341616,
+            "sha256": "ffe6fc1001f81f0ce50df9375c6e5ba22abb4a89d37f4972921051d22ed83fbc",
+            "updated": "2026-12-12T14:25:02Z"
+          },
+          {
+            "id": 870414659,
+            "name": "luci-app-openweir-1.7.1-r1_riscv64_generic.apk",
+            "size": 5427719,
+            "sha256": "486e2408ea74d03b32d5902f14fd591ea82c11239dc1b639f1b31ff7fef739c3",
+            "updated": "2026-12-12T14:25:03Z"
+          },
+          {
+            "id": 870414706,
+            "name": "luci-app-openweir-1.7.1-r1_x86_64.apk",
+            "size": 5754973,
+            "sha256": "61e977e4a23f1c7f388c97b1dc5837d0b01cede6f28c6670c25e42fe74c9518c",
+            "updated": "2026-12-12T14:25:05Z"
+          },
+          {
+            "id": 870413857,
+            "name": "SHA256SUMS",
+            "size": 3190,
+            "sha256": "8c8db484afc6856033ce7893176db5a615a6e993b90c34fa432864c8a7b3f388",
+            "updated": "2026-12-12T14:24:49Z"
+          }
+        ]
+      },
+      {
+        "tag": "v1.7.0",
+        "version": "1.7.0",
+        "prerelease": false,
+        "published": "2026-12-11T16:05:36Z",
+        "page": "https://github.com/openweir/openwrt/releases/tag/v1.7.0",
+        "assets": [
+          {
+            "id": 866125403,
+            "name": "luci-app-openweir_1.7.0-1_aarch64_cortex-a53.ipk",
+            "size": 5242764,
+            "sha256": "0e073f702954db0b81de6d49e63242bffa8f06e80327efc298d09faf3a2a6684",
+            "updated": "2026-12-11T16:05:19Z"
+          },
+          {
+            "id": 866125479,
+            "name": "luci-app-openweir_1.7.0-1_aarch64_cortex-a72.ipk",
+            "size": 5242905,
+            "sha256": "cc431ae87a4fcf2ce81a0eb58d76efbbff4ac2355153233e19bef6d8a4f2d82d",
+            "updated": "2026-12-11T16:05:20Z"
+          },
+          {
+            "id": 866125553,
+            "name": "luci-app-openweir_1.7.0-1_aarch64_generic.ipk",
+            "size": 5242762,
+            "sha256": "9e89b77c462739f17cb45c6c69bf687c36914d5ba8d4cef4623be55e2379e330",
+            "updated": "2026-12-11T16:05:21Z"
+          },
+          {
+            "id": 866125624,
+            "name": "luci-app-openweir_1.7.0-1_arm_arm1176jzf-s_vfp.ipk",
+            "size": 5534902,
+            "sha256": "27e30e22d4d47c5d09a4018efadd6a6949877bf303d1c201a961b9fbc2b2724c",
+            "updated": "2026-12-11T16:05:22Z"
+          },
+          {
+            "id": 866125686,
+            "name": "luci-app-openweir_1.7.0-1_arm_arm926ej-s.ipk",
+            "size": 5542600,
+            "sha256": "9d82d74744c0de8dd7da976071a138f63f5aa9fa4e99fb4c255ebf83d1182f73",
+            "updated": "2026-12-11T16:05:23Z"
+          },
+          {
+            "id": 866125746,
+            "name": "luci-app-openweir_1.7.0-1_arm_cortex-a15_neon-vfpv4.ipk",
+            "size": 5528588,
+            "sha256": "1a804b1d4891c7208d3aa33a6db2b3ec984ce53db67778f5437bf5a8ce4a255f",
+            "updated": "2026-12-11T16:05:24Z"
+          },
+          {
+            "id": 866125800,
+            "name": "luci-app-openweir_1.7.0-1_arm_cortex-a7_neon-vfpv4.ipk",
+            "size": 5528790,
+            "sha256": "ab4fbe5d7a8c60da098b79fbe9ace9e8f4736ec5399042c5f0e3ca34ad412827",
+            "updated": "2026-12-11T16:05:25Z"
+          },
+          {
+            "id": 866125856,
+            "name": "luci-app-openweir_1.7.0-1_arm_cortex-a9_vfpv3-d16.ipk",
+            "size": 5528581,
+            "sha256": "8e387ca246ce17b27278804bc23243add0c478c1ad4e3c6a94bb69fd99dc5762",
+            "updated": "2026-12-11T16:05:26Z"
+          },
+          {
+            "id": 866125929,
+            "name": "luci-app-openweir_1.7.0-1_i386_pentium4.ipk",
+            "size": 5573806,
+            "sha256": "85b74d0ed98dd2fd01e938303ffdd0230c78441d8fe9e34fecc4701c44b84078",
+            "updated": "2026-12-11T16:05:28Z"
+          },
+          {
+            "id": 866125995,
+            "name": "luci-app-openweir_1.7.0-1_loongarch64_generic.ipk",
+            "size": 5520684,
+            "sha256": "119b958707c71175e08fac86107a76df93cc0be2cb3648e71cdd6c5640671ac2",
+            "updated": "2026-12-11T16:05:29Z"
+          },
+          {
+            "id": 866126093,
+            "name": "luci-app-openweir_1.7.0-1_mips_24kc.ipk",
+            "size": 5361316,
+            "sha256": "bc90c14744d3db5a2adfe80b568e5bed73b248bc0fcc137b747a5596cc287aa8",
+            "updated": "2026-12-11T16:05:30Z"
+          },
+          {
+            "id": 866126181,
+            "name": "luci-app-openweir_1.7.0-1_mipsel_24kc.ipk",
+            "size": 5338972,
+            "sha256": "c4b44a0cf8867c12d9172b32b1f887169c432bb6c068571742b58b4b9d301819",
+            "updated": "2026-12-11T16:05:31Z"
+          },
+          {
+            "id": 866126264,
+            "name": "luci-app-openweir_1.7.0-1_riscv64_riscv64.ipk",
+            "size": 5424986,
+            "sha256": "51ad1851356bd6d415d5e55ad8268c584123a538c60da7135231b3f0a2bae53a",
+            "updated": "2026-12-11T16:05:32Z"
+          },
+          {
+            "id": 866126353,
+            "name": "luci-app-openweir_1.7.0-1_x86_64.ipk",
+            "size": 5751545,
+            "sha256": "85550ba70eb00ea37db3ebc7ea69d61ea11f284836bafec4b924cb960b55502e",
+            "updated": "2026-12-11T16:05:34Z"
+          },
+          {
+            "id": 866124422,
+            "name": "luci-app-openweir-1.7.0-r1_aarch64_cortex-a53.apk",
+            "size": 5246382,
+            "sha256": "0bff9bfde00ac1d08767e95aff0ee2f7c894d86a9f86824bbde6abf0c7b722a0",
+            "updated": "2026-12-11T16:05:02Z"
+          },
+          {
+            "id": 866124478,
+            "name": "luci-app-openweir-1.7.0-r1_aarch64_cortex-a72.apk",
+            "size": 5246390,
+            "sha256": "777e4e87ade23dba119803b34881209b18f6d207327bd48e30fa3723cc2a14a1",
+            "updated": "2026-12-11T16:05:03Z"
+          },
+          {
+            "id": 866124569,
+            "name": "luci-app-openweir-1.7.0-r1_aarch64_generic.apk",
+            "size": 5246382,
+            "sha256": "1760058d980a04f7e237528a221384dadc5f739ca2f289586c6fedd8b676bc01",
+            "updated": "2026-12-11T16:05:04Z"
+          },
+          {
+            "id": 866124676,
+            "name": "luci-app-openweir-1.7.0-r1_arm_arm1176jzf-s_vfp.apk",
+            "size": 5535050,
+            "sha256": "f31fcb2e83f9633ea56ee41ca82f27cf7b20fb496638484b37f4c784306af205",
+            "updated": "2026-12-11T16:05:06Z"
+          },
+          {
+            "id": 866124734,
+            "name": "luci-app-openweir-1.7.0-r1_arm_arm926ej-s.apk",
+            "size": 5544885,
+            "sha256": "44a496ffbd7bd9af2e006a13a97dffdc0a850aea4faca13f7c8d506361421959",
+            "updated": "2026-12-11T16:05:07Z"
+          },
+          {
+            "id": 866124776,
+            "name": "luci-app-openweir-1.7.0-r1_arm_cortex-a15_neon-vfpv4.apk",
+            "size": 5528679,
+            "sha256": "fe538537161a35ac49529490be76b5f4f6a8355cfc2d531946345d4e84c733ba",
+            "updated": "2026-12-11T16:05:08Z"
+          },
+          {
+            "id": 866124862,
+            "name": "luci-app-openweir-1.7.0-r1_arm_cortex-a7_neon-vfpv4.apk",
+            "size": 5528687,
+            "sha256": "7048a52d6434b1b708526f6b2e26cbf2d22888d3d3e0f74463146b94b56ee860",
+            "updated": "2026-12-11T16:05:09Z"
+          },
+          {
+            "id": 866124906,
+            "name": "luci-app-openweir-1.7.0-r1_arm_cortex-a9_vfpv3-d16.apk",
+            "size": 5528693,
+            "sha256": "4cb5e77189028bc44ec68a91a1f96842afd4a69f2e60717d5191d936014891a6",
+            "updated": "2026-12-11T16:05:10Z"
+          },
+          {
+            "id": 866124991,
+            "name": "luci-app-openweir-1.7.0-r1_i386_pentium4.apk",
+            "size": 5574551,
+            "sha256": "887aa6d3315508971dc863f397acbb0e37ac113186d3946531c63042931bf0a7",
+            "updated": "2026-12-11T16:05:11Z"
+          },
+          {
+            "id": 866125038,
+            "name": "luci-app-openweir-1.7.0-r1_loongarch64_generic.apk",
+            "size": 5526388,
+            "sha256": "4dc7db084899fa33cc434fc9278733d68da53d95d05717fe988885fea9596cea",
+            "updated": "2026-12-11T16:05:13Z"
+          },
+          {
+            "id": 866125094,
+            "name": "luci-app-openweir-1.7.0-r1_mips_24kc.apk",
+            "size": 5363154,
+            "sha256": "265c706ebfab7ee44c89532218082618b61d84e4a4c5d4ee634b2501ae11bc49",
+            "updated": "2026-12-11T16:05:14Z"
+          },
+          {
+            "id": 866125175,
+            "name": "luci-app-openweir-1.7.0-r1_mipsel_24kc.apk",
+            "size": 5341209,
+            "sha256": "5d69fea9c63d836617dd452efb90b17e6eaea391e1c3e5a5ffbb47650138d427",
+            "updated": "2026-12-11T16:05:15Z"
+          },
+          {
+            "id": 866125238,
+            "name": "luci-app-openweir-1.7.0-r1_riscv64_generic.apk",
+            "size": 5427297,
+            "sha256": "33a9bdb30c755793fbf384ce376f6a5c475dab8262454b60410d560abc5dddae",
+            "updated": "2026-12-11T16:05:16Z"
+          },
+          {
+            "id": 866125337,
+            "name": "luci-app-openweir-1.7.0-r1_x86_64.apk",
+            "size": 5754597,
+            "sha256": "a6824e7f4ce19a6c7f562f7f8994d097579aa31366d23ad7e15a81e4076d4b88",
+            "updated": "2026-12-11T16:05:17Z"
+          },
+          {
+            "id": 866124373,
+            "name": "SHA256SUMS",
+            "size": 3190,
+            "sha256": "95c06d79e5bcc9ad43bfa94711bcd8f91c18e332f213bde830e4b5bafba5bee6",
+            "updated": "2026-12-11T16:05:01Z"
+          }
+        ]
+      },
+      {
+        "tag": "v1.6.2",
+        "version": "1.6.2",
+        "prerelease": false,
+        "published": "2026-12-10T13:31:45Z",
+        "page": "https://github.com/openweir/openwrt/releases/tag/v1.6.2",
+        "assets": [
+          {
+            "id": 860527701,
+            "name": "luci-app-openweir_1.6.2-1_aarch64_cortex-a53.ipk",
+            "size": 5074747,
+            "sha256": "856cb9aa7e40aecab881ad3ee71e0f31d43fa7888f8f759b657fe441e57126f7",
+            "updated": "2026-12-10T13:31:27Z"
+          },
+          {
+            "id": 860527748,
+            "name": "luci-app-openweir_1.6.2-1_aarch64_cortex-a72.ipk",
+            "size": 5074761,
+            "sha256": "5d70c1c5499d15ac368bb29afb5f18015f06e269e841d9aa776fd59706234237",
+            "updated": "2026-12-10T13:31:28Z"
+          },
+          {
+            "id": 860527807,
+            "name": "luci-app-openweir_1.6.2-1_aarch64_generic.ipk",
+            "size": 5074745,
+            "sha256": "d9acb2a061747ff0bb8bfec9e73eddb90e7bae2db28094593e1ab03dac01e531",
+            "updated": "2026-12-10T13:31:30Z"
+          },
+          {
+            "id": 860527903,
+            "name": "luci-app-openweir_1.6.2-1_arm_arm1176jzf-s_vfp.ipk",
+            "size": 5360306,
+            "sha256": "a512fac866a9407a24c428b35fa0bb656b53955e6939e33ac3dd419084e6f1c2",
+            "updated": "2026-12-10T13:31:31Z"
+          },
+          {
+            "id": 860527966,
+            "name": "luci-app-openweir_1.6.2-1_arm_arm926ej-s.ipk",
+            "size": 5372762,
+            "sha256": "9ab5b490f221c79aec4c7d1384f2b98a44b0852e06e19667a46a81d04fe29ca5",
+            "updated": "2026-12-10T13:31:32Z"
+          },
+          {
+            "id": 860528045,
+            "name": "luci-app-openweir_1.6.2-1_arm_cortex-a15_neon-vfpv4.ipk",
+            "size": 5357392,
+            "sha256": "b7f64a77efc22573f294a827c5678e8bda0fefd82b87022c3aba735980c8b9bd",
+            "updated": "2026-12-10T13:31:33Z"
+          },
+          {
+            "id": 860528116,
+            "name": "luci-app-openweir_1.6.2-1_arm_cortex-a7_neon-vfpv4.ipk",
+            "size": 5355254,
+            "sha256": "3fcb5d49c673b2003bb116d34d56f5ca361d64418de00c2e295624662c5c1e62",
+            "updated": "2026-12-10T13:31:34Z"
+          },
+          {
+            "id": 860528183,
+            "name": "luci-app-openweir_1.6.2-1_arm_cortex-a9_vfpv3-d16.ipk",
+            "size": 5357617,
+            "sha256": "37d358b0c90e16d092fe9a96c47230ee6cfeed187364cf2d043cdd2a044c4a15",
+            "updated": "2026-12-10T13:31:35Z"
+          },
+          {
+            "id": 860528230,
+            "name": "luci-app-openweir_1.6.2-1_i386_pentium4.ipk",
+            "size": 5401325,
+            "sha256": "0dfefe8579b1dace2dd73dd9d1de82407f2f28ebe8d65440201d3b919b2414af",
+            "updated": "2026-12-10T13:31:36Z"
+          },
+          {
+            "id": 860528299,
+            "name": "luci-app-openweir_1.6.2-1_loongarch64_generic.ipk",
+            "size": 5342325,
+            "sha256": "16030702a3760a7d92f3f3ca2d9bbf11052c3d47c4ad92bb02e06b28bf9ed82f",
+            "updated": "2026-12-10T13:31:37Z"
+          },
+          {
+            "id": 860528374,
+            "name": "luci-app-openweir_1.6.2-1_mips_24kc.ipk",
+            "size": 5199349,
+            "sha256": "cec53da25578ae7dced96baae9c6a8ef72137e9d5b6324c21b00c94c87ba202c",
+            "updated": "2026-12-10T13:31:39Z"
+          },
+          {
+            "id": 860528470,
+            "name": "luci-app-openweir_1.6.2-1_mipsel_24kc.ipk",
+            "size": 5175159,
+            "sha256": "6c21620216293a205fabc64862d73b33854679f6144e57db2b6830491978a749",
+            "updated": "2026-12-10T13:31:40Z"
+          },
+          {
+            "id": 860528547,
+            "name": "luci-app-openweir_1.6.2-1_riscv64_riscv64.ipk",
+            "size": 5250116,
+            "sha256": "3b2bf9e1d9a461be8fa1804d6b6fb2ed345638af8e69fa07042f4766d167f077",
+            "updated": "2026-12-10T13:31:41Z"
+          },
+          {
+            "id": 860528637,
+            "name": "luci-app-openweir_1.6.2-1_x86_64.ipk",
+            "size": 5572540,
+            "sha256": "56d985085079f7608e365e570856cfb7a9df06c4e60a40f94699c03d1bf4cb1b",
+            "updated": "2026-12-10T13:31:42Z"
+          },
+          {
+            "id": 860526718,
+            "name": "luci-app-openweir-1.6.2-r1_aarch64_cortex-a53.apk",
+            "size": 5075367,
+            "sha256": "c00d6a67bac794832cfa34f3e6c49618f3dc57a1cba96f78ab5882ea2bd30b30",
+            "updated": "2026-12-10T13:31:12Z"
+          },
+          {
+            "id": 860526791,
+            "name": "luci-app-openweir-1.6.2-r1_aarch64_cortex-a72.apk",
+            "size": 5075373,
+            "sha256": "a939dffba35a62732f1395cdbc3a8904bd72fac9358e3f63577ab9e348852c73",
+            "updated": "2026-12-10T13:31:14Z"
+          },
+          {
+            "id": 860526897,
+            "name": "luci-app-openweir-1.6.2-r1_aarch64_generic.apk",
+            "size": 5075364,
+            "sha256": "c1bb8b15fe90018ca99d56431affc90ae81364ccf47a19a1b328750164797a63",
+            "updated": "2026-12-10T13:31:15Z"
+          },
+          {
+            "id": 860526966,
+            "name": "luci-app-openweir-1.6.2-r1_arm_arm1176jzf-s_vfp.apk",
+            "size": 5363038,
+            "sha256": "b0dbe8edbe24ed5bee7d08d186376b15e4c5c810b4e4a25047f5cea8d546c7f0",
+            "updated": "2026-12-10T13:31:16Z"
+          },
+          {
+            "id": 860527045,
+            "name": "luci-app-openweir-1.6.2-r1_arm_arm926ej-s.apk",
+            "size": 5373372,
+            "sha256": "7c051437c6ac7459550ea62db77b60f3daf6e63ba7587ae14288d839e70d9dea",
+            "updated": "2026-12-10T13:31:17Z"
+          },
+          {
+            "id": 860527131,
+            "name": "luci-app-openweir-1.6.2-r1_arm_cortex-a15_neon-vfpv4.apk",
+            "size": 5355779,
+            "sha256": "d603fdc5d07eac6bda257ad176d319205d4dc8239eaec111a16362d4e5ef16e7",
+            "updated": "2026-12-10T13:31:18Z"
+          },
+          {
+            "id": 860527224,
+            "name": "luci-app-openweir-1.6.2-r1_arm_cortex-a7_neon-vfpv4.apk",
+            "size": 5355776,
+            "sha256": "070998805985d79bca1246909036850b9f2f5327e1d2ad55355fd110f58c7f9c",
+            "updated": "2026-12-10T13:31:19Z"
+          },
+          {
+            "id": 860527284,
+            "name": "luci-app-openweir-1.6.2-r1_arm_cortex-a9_vfpv3-d16.apk",
+            "size": 5355781,
+            "sha256": "5cd33f8250f5c4cdf7aa5046efd7740810ad70ac6c7db73cc4d17ca198907b71",
+            "updated": "2026-12-10T13:31:20Z"
+          },
+          {
+            "id": 860527328,
+            "name": "luci-app-openweir-1.6.2-r1_i386_pentium4.apk",
+            "size": 5400875,
+            "sha256": "48282129cdd548db457381dca8a8121b71a45cb80cb372cbdc67660f94ea145d",
+            "updated": "2026-12-10T13:31:21Z"
+          },
+          {
+            "id": 860527414,
+            "name": "luci-app-openweir-1.6.2-r1_loongarch64_generic.apk",
+            "size": 5343688,
+            "sha256": "60987bc997d20911a9db7fe45ccc99914a723f67a56b2dec2afcb2e2afc0e143",
+            "updated": "2026-12-10T13:31:22Z"
+          },
+          {
+            "id": 860527483,
+            "name": "luci-app-openweir-1.6.2-r1_mips_24kc.apk",
+            "size": 5198747,
+            "sha256": "932ae17bd31d09638c521f8b369bdecb239d5c1931934c8c8bee41ebb2060333",
+            "updated": "2026-12-10T13:31:23Z"
+          },
+          {
+            "id": 860527523,
+            "name": "luci-app-openweir-1.6.2-r1_mipsel_24kc.apk",
+            "size": 5174901,
+            "sha256": "016063ed1374488d82f2d413d7f745a0ca1ce0c628150b7d9485f6450a0fb546",
+            "updated": "2026-12-10T13:31:24Z"
+          },
+          {
+            "id": 860527578,
+            "name": "luci-app-openweir-1.6.2-r1_riscv64_generic.apk",
+            "size": 5250233,
+            "sha256": "7329bec46b6d3ef74bd600a717504a6c112ba3ca273b5c8c282e2517c3215d0a",
+            "updated": "2026-12-10T13:31:25Z"
+          },
+          {
+            "id": 860527641,
+            "name": "luci-app-openweir-1.6.2-r1_x86_64.apk",
+            "size": 5571965,
+            "sha256": "714a6220fe90490ad7a067e0bf4e26044126b72049d59918d9d2488ee990c074",
+            "updated": "2026-12-10T13:31:26Z"
+          },
+          {
+            "id": 860526678,
+            "name": "SHA256SUMS",
+            "size": 3190,
+            "sha256": "758cfe552fc7039ee18f0ea60d3be85ae587dea8711fdac4c96ba63e61846f42",
+            "updated": "2026-12-10T13:31:11Z"
+          }
+        ]
+      },
+      {
+        "tag": "v1.6.1",
+        "version": "1.6.1",
+        "prerelease": false,
+        "published": "2026-12-10T12:52:16Z",
+        "page": "https://github.com/openweir/openwrt/releases/tag/v1.6.1",
+        "assets": [
+          {
+            "id": 860380517,
+            "name": "luci-app-openweir_1.6.1-1_aarch64_cortex-a53.ipk",
+            "size": 5072427,
+            "sha256": "faa3211675b06cb82c4c5d6df240ec4300170a54369a04c0e82d3f358de01e13",
+            "updated": "2026-12-10T12:52:00Z"
+          },
+          {
+            "id": 860380608,
+            "name": "luci-app-openweir_1.6.1-1_aarch64_cortex-a72.ipk",
+            "size": 5074695,
+            "sha256": "c9485f802aaeed9276c1a933082011e4f23de4ee4087c27cc4fd5ccdfcf37aad",
+            "updated": "2026-12-10T12:52:01Z"
+          },
+          {
+            "id": 860380683,
+            "name": "luci-app-openweir_1.6.1-1_aarch64_generic.ipk",
+            "size": 5072427,
+            "sha256": "c5e94768bbf32d599f17481864963b9c00d10611259e82ca9accbcdc35a263f5",
+            "updated": "2026-12-10T12:52:02Z"
+          },
+          {
+            "id": 860380777,
+            "name": "luci-app-openweir_1.6.1-1_arm_arm1176jzf-s_vfp.ipk",
+            "size": 5363379,
+            "sha256": "baf7e706d9cb0bcfc721ccc043672cb46584aafb201a16074671ee0d208313fc",
+            "updated": "2026-12-10T12:52:03Z"
+          },
+          {
+            "id": 860380840,
+            "name": "luci-app-openweir_1.6.1-1_arm_arm926ej-s.ipk",
+            "size": 5372758,
+            "sha256": "dfeedef52c86023c2bda725476c89dcf6994a9c14374e1286469b93b25ae34d8",
+            "updated": "2026-12-10T12:52:04Z"
+          },
+          {
+            "id": 860380918,
+            "name": "luci-app-openweir_1.6.1-1_arm_cortex-a15_neon-vfpv4.ipk",
+            "size": 5357746,
+            "sha256": "8a4157cd0843c98aaf37beb204b88422b943d162ea6a551f31c24892451e569f",
+            "updated": "2026-12-10T12:52:05Z"
+          },
+          {
+            "id": 860380962,
+            "name": "luci-app-openweir_1.6.1-1_arm_cortex-a7_neon-vfpv4.ipk",
+            "size": 5357732,
+            "sha256": "41d868ddc69da44cc1faec72d9b33915256f67cfa17594d788ad25e057823d56",
+            "updated": "2026-12-10T12:52:06Z"
+          },
+          {
+            "id": 860381012,
+            "name": "luci-app-openweir_1.6.1-1_arm_cortex-a9_vfpv3-d16.ipk",
+            "size": 5357748,
+            "sha256": "e878d8024d40bfdd07d53dcd279494207e67db39d8e5043f49604ad556851ab9",
+            "updated": "2026-12-10T12:52:07Z"
+          },
+          {
+            "id": 860381079,
+            "name": "luci-app-openweir_1.6.1-1_i386_pentium4.ipk",
+            "size": 5399105,
+            "sha256": "6601d9e0216cbd7f3193967240ddd64b762b843bf5d4e35d68f94bbb71fd737b",
+            "updated": "2026-12-10T12:52:08Z"
+          },
+          {
+            "id": 860381137,
+            "name": "luci-app-openweir_1.6.1-1_loongarch64_generic.ipk",
+            "size": 5339899,
+            "sha256": "3963f2cfe31039dac6bcf477218351d8e002b82fe57570db2abf766c477f4b7e",
+            "updated": "2026-12-10T12:52:09Z"
+          },
+          {
+            "id": 860381240,
+            "name": "luci-app-openweir_1.6.1-1_mips_24kc.ipk",
+            "size": 5199392,
+            "sha256": "b4af32616f10fbe98af7de7e0dd6fd0f2979731fab1fc3e5bf267a53367f9101",
+            "updated": "2026-12-10T12:52:10Z"
+          },
+          {
+            "id": 860381316,
+            "name": "luci-app-openweir_1.6.1-1_mipsel_24kc.ipk",
+            "size": 5175890,
+            "sha256": "4f266cb784dde8c3e73215102583c3441d65ef4c61d80a6d83e3e8a69908123c",
+            "updated": "2026-12-10T12:52:11Z"
+          },
+          {
+            "id": 860381384,
+            "name": "luci-app-openweir_1.6.1-1_riscv64_riscv64.ipk",
+            "size": 5249435,
+            "sha256": "7160d296a978c727f4af1e084a0b95d8a3b955672f75447ce1864300ce266878",
+            "updated": "2026-12-10T12:52:12Z"
+          },
+          {
+            "id": 860381456,
+            "name": "luci-app-openweir_1.6.1-1_x86_64.ipk",
+            "size": 5569899,
+            "sha256": "6e79bdcbe9c2324cf547307f4d278fccafc4f8e6394469479efbc9ec0e59ebe9",
+            "updated": "2026-12-10T12:52:13Z"
+          },
+          {
+            "id": 860379613,
+            "name": "luci-app-openweir-1.6.1-r1_aarch64_cortex-a53.apk",
+            "size": 5075458,
+            "sha256": "a6ba24e9354bb3a59444a59b4ea561f78567d1041acda7f23b1a86e7e1908e73",
+            "updated": "2026-12-10T12:51:44Z"
+          },
+          {
+            "id": 860379677,
+            "name": "luci-app-openweir-1.6.1-r1_aarch64_cortex-a72.apk",
+            "size": 5075462,
+            "sha256": "81324d964dfb69c4a5a0e8aa97dc16accd7ea2c36f8b815662dac645074530a5",
+            "updated": "2026-12-10T12:51:45Z"
+          },
+          {
+            "id": 860379743,
+            "name": "luci-app-openweir-1.6.1-r1_aarch64_generic.apk",
+            "size": 5075469,
+            "sha256": "7449f976b20286afd69c46923a0ef362065b52bb1cad2455cdd118f6925c81f9",
+            "updated": "2026-12-10T12:51:46Z"
+          },
+          {
+            "id": 860379798,
+            "name": "luci-app-openweir-1.6.1-r1_arm_arm1176jzf-s_vfp.apk",
+            "size": 5363102,
+            "sha256": "8dfe5f17bc8d90f4fd88173462b95152645d60afc1b553a59c19d1926598fb34",
+            "updated": "2026-12-10T12:51:47Z"
+          },
+          {
+            "id": 860379872,
+            "name": "luci-app-openweir-1.6.1-r1_arm_arm926ej-s.apk",
+            "size": 5373331,
+            "sha256": "f27c024a2252ea79f41809d7297ef294d80fbbb7a2771ec43f9497e435eb30b0",
+            "updated": "2026-12-10T12:51:48Z"
+          },
+          {
+            "id": 860379921,
+            "name": "luci-app-openweir-1.6.1-r1_arm_cortex-a15_neon-vfpv4.apk",
+            "size": 5355776,
+            "sha256": "3a92d5f463de5887c3480e727c90fe2ef92d1d202a508ed704267ee761a7e4c5",
+            "updated": "2026-12-10T12:51:49Z"
+          },
+          {
+            "id": 860379978,
+            "name": "luci-app-openweir-1.6.1-r1_arm_cortex-a7_neon-vfpv4.apk",
+            "size": 5355778,
+            "sha256": "fb499b01acc38e5b3f45f210f4b887ea95a55b9e81a313d76f8f365c0dc97bd0",
+            "updated": "2026-12-10T12:51:50Z"
+          },
+          {
+            "id": 860380028,
+            "name": "luci-app-openweir-1.6.1-r1_arm_cortex-a9_vfpv3-d16.apk",
+            "size": 5355778,
+            "sha256": "d8066411004450704c6c9780106b0c5299e51a85046578587fd1a3289f621950",
+            "updated": "2026-12-10T12:51:51Z"
+          },
+          {
+            "id": 860380103,
+            "name": "luci-app-openweir-1.6.1-r1_i386_pentium4.apk",
+            "size": 5400899,
+            "sha256": "3df3c64d9fd8c3abeba8117e769b378e6c50474678f42622a7bd8f103943e48e",
+            "updated": "2026-12-10T12:51:53Z"
+          },
+          {
+            "id": 860380182,
+            "name": "luci-app-openweir-1.6.1-r1_loongarch64_generic.apk",
+            "size": 5343688,
+            "sha256": "4f696058551c1bfed64ff7395ea53e94d9bc044971641d1739f1b04e5e5b7347",
+            "updated": "2026-12-10T12:51:54Z"
+          },
+          {
+            "id": 860380252,
+            "name": "luci-app-openweir-1.6.1-r1_mips_24kc.apk",
+            "size": 5198755,
+            "sha256": "7a6d5096e089944bee88d47447a011a7959563468daafbcc42834ef1de7ff1a4",
+            "updated": "2026-12-10T12:51:55Z"
+          },
+          {
+            "id": 860380326,
+            "name": "luci-app-openweir-1.6.1-r1_mipsel_24kc.apk",
+            "size": 5174986,
+            "sha256": "b5a887eefa0255e136a7b286d8e1a76169acc9d692d669454f491a65d34456e0",
+            "updated": "2026-12-10T12:51:56Z"
+          },
+          {
+            "id": 860380380,
+            "name": "luci-app-openweir-1.6.1-r1_riscv64_generic.apk",
+            "size": 5250240,
+            "sha256": "c7ca223660b7020e334feae8cf7eae61ae6820c4f555ff8cc2883ebc369201d5",
+            "updated": "2026-12-10T12:51:57Z"
+          },
+          {
+            "id": 860380446,
+            "name": "luci-app-openweir-1.6.1-r1_x86_64.apk",
+            "size": 5571896,
+            "sha256": "7bf5fcffc3d28dcba2388954611f336f0f9d3439205e1c8088eff1022f1c804d",
+            "updated": "2026-12-10T12:51:59Z"
+          },
+          {
+            "id": 860379581,
+            "name": "SHA256SUMS",
+            "size": 3190,
+            "sha256": "19fe9a81ffaff4466b029424a51495272b5c0aef93be04775ff309e4472fc39b",
+            "updated": "2026-12-10T12:51:42Z"
+          }
+        ]
+      },
+      {
+        "tag": "v1.6.0",
+        "version": "1.6.0",
+        "prerelease": false,
+        "published": "2026-12-10T12:24:34Z",
+        "page": "https://github.com/openweir/openwrt/releases/tag/v1.6.0",
+        "assets": [
+          {
+            "id": 860272188,
+            "name": "luci-app-openweir_1.6.0-1_aarch64_cortex-a53.ipk",
+            "size": 5074473,
+            "sha256": "9936294a71979f9e8db37e814d5c4c6b696b77660251c129451fc2f94dc84d98",
+            "updated": "2026-12-10T12:24:18Z"
+          },
+          {
+            "id": 860272251,
+            "name": "luci-app-openweir_1.6.0-1_aarch64_cortex-a72.ipk",
+            "size": 5074265,
+            "sha256": "83e52651e3420899fdda4d97f9214709530b55bfe00c187987d7d231e3b0c2b2",
+            "updated": "2026-12-10T12:24:19Z"
+          },
+          {
+            "id": 860272311,
+            "name": "luci-app-openweir_1.6.0-1_aarch64_generic.ipk",
+            "size": 5074469,
+            "sha256": "3a142f278c5e4c30279d6d059f7fc896e38fb2e2257afbc1f0802804640f88c6",
+            "updated": "2026-12-10T12:24:20Z"
+          },
+          {
+            "id": 860272382,
+            "name": "luci-app-openweir_1.6.0-1_arm_arm1176jzf-s_vfp.ipk",
+            "size": 5363258,
+            "sha256": "491d9241359f6dd59a6b4b9b231c81f22211b053a333341b577bc13092f50991",
+            "updated": "2026-12-10T12:24:21Z"
+          },
+          {
+            "id": 860272437,
+            "name": "luci-app-openweir_1.6.0-1_arm_arm926ej-s.ipk",
+            "size": 5372871,
+            "sha256": "6cd0e31bc6a431de73488fd8e907505431f13f329c23d2565c0ba4bfdae38543",
+            "updated": "2026-12-10T12:24:22Z"
+          },
+          {
+            "id": 860272502,
+            "name": "luci-app-openweir_1.6.0-1_arm_cortex-a15_neon-vfpv4.ipk",
+            "size": 5356032,
+            "sha256": "0a77f5e538a2c3bc42c16c0772519e0c0a527ca520993c7c4428639957c6d2a2",
+            "updated": "2026-12-10T12:24:23Z"
+          },
+          {
+            "id": 860272573,
+            "name": "luci-app-openweir_1.6.0-1_arm_cortex-a7_neon-vfpv4.ipk",
+            "size": 5357756,
+            "sha256": "c94d12af1631d0c8fd08be398db4bbf17cd82867e0d0e8adc7d0465b5d276d94",
+            "updated": "2026-12-10T12:24:24Z"
+          },
+          {
+            "id": 860272632,
+            "name": "luci-app-openweir_1.6.0-1_arm_cortex-a9_vfpv3-d16.ipk",
+            "size": 5356033,
+            "sha256": "9d154d6e7abe55d9e9cfcffcc70e552172dfd45ffed26e02ab08802ea34aab3e",
+            "updated": "2026-12-10T12:24:25Z"
+          },
+          {
+            "id": 860272691,
+            "name": "luci-app-openweir_1.6.0-1_i386_pentium4.ipk",
+            "size": 5401450,
+            "sha256": "57f41ab04bc8528917e6cfbebbae838617914c6ecdac001fb55ac12f7584e6e7",
+            "updated": "2026-12-10T12:24:26Z"
+          },
+          {
+            "id": 860272766,
+            "name": "luci-app-openweir_1.6.0-1_loongarch64_generic.ipk",
+            "size": 5339955,
+            "sha256": "9ca822a8f40816f34adce5f1f2d6c0db78e3907efcf8998e25c75b1007dcc5e4",
+            "updated": "2026-12-10T12:24:27Z"
+          },
+          {
+            "id": 860272838,
+            "name": "luci-app-openweir_1.6.0-1_mips_24kc.ipk",
+            "size": 5199293,
+            "sha256": "dea287559533e131d0a377ef867ce9997325cc89e3ca3bd442cc7b4dade5786c",
+            "updated": "2026-12-10T12:24:28Z"
+          },
+          {
+            "id": 860272886,
+            "name": "luci-app-openweir_1.6.0-1_mipsel_24kc.ipk",
+            "size": 5175406,
+            "sha256": "cb1ae633086411cea5eae4a89e8884a169a904cb3be29cfffb77b48e515aa663",
+            "updated": "2026-12-10T12:24:30Z"
+          },
+          {
+            "id": 860272963,
+            "name": "luci-app-openweir_1.6.0-1_riscv64_riscv64.ipk",
+            "size": 5248068,
+            "sha256": "13b0223401d581a4a5a40929cb30a031bc8f015c61c8486102a730db073e381e",
+            "updated": "2026-12-10T12:24:30Z"
+          },
+          {
+            "id": 860273044,
+            "name": "luci-app-openweir_1.6.0-1_x86_64.ipk",
+            "size": 5572313,
+            "sha256": "ba14854642c9fe22ff4c493bd14ffcd628e7c1a491e929c4a75ebe23da7a15d9",
+            "updated": "2026-12-10T12:24:32Z"
+          },
+          {
+            "id": 860271319,
+            "name": "luci-app-openweir-1.6.0-r1_aarch64_cortex-a53.apk",
+            "size": 5075314,
+            "sha256": "4a639348521a75ac79112189ac7b3a1817e3d799b02b9f942c9c805c59e4ecca",
+            "updated": "2026-12-10T12:24:03Z"
+          },
+          {
+            "id": 860271384,
+            "name": "luci-app-openweir-1.6.0-r1_aarch64_cortex-a72.apk",
+            "size": 5075319,
+            "sha256": "ddad7ae7588a8a92c7841921ae82f16448a989c7ab444ff944d81cb2cd2c86e3",
+            "updated": "2026-12-10T12:24:05Z"
+          },
+          {
+            "id": 860271459,
+            "name": "luci-app-openweir-1.6.0-r1_aarch64_generic.apk",
+            "size": 5075313,
+            "sha256": "e1c78c3c814cd353263658b4b7b012382ac10926851c243a12f65e0e5f7334e2",
+            "updated": "2026-12-10T12:24:06Z"
+          },
+          {
+            "id": 860271513,
+            "name": "luci-app-openweir-1.6.0-r1_arm_arm1176jzf-s_vfp.apk",
+            "size": 5363089,
+            "sha256": "3818a8915fb7b3360ab02242b641542ca67c2a2f7eec110c453a94b8ce4f9d54",
+            "updated": "2026-12-10T12:24:07Z"
+          },
+          {
+            "id": 860271585,
+            "name": "luci-app-openweir-1.6.0-r1_arm_arm926ej-s.apk",
+            "size": 5373247,
+            "sha256": "2b7ff60062494e23d523ab045921695c285c6c28f64086b1de458a63dc4faabc",
+            "updated": "2026-12-10T12:24:08Z"
+          },
+          {
+            "id": 860271645,
+            "name": "luci-app-openweir-1.6.0-r1_arm_cortex-a15_neon-vfpv4.apk",
+            "size": 5355754,
+            "sha256": "c641b5dbd9bd1e3814ef5585eb0867effc82ab5724e443d4450948d372d7f1cb",
+            "updated": "2026-12-10T12:24:09Z"
+          },
+          {
+            "id": 860271718,
+            "name": "luci-app-openweir-1.6.0-r1_arm_cortex-a7_neon-vfpv4.apk",
+            "size": 5355759,
+            "sha256": "91cedafbb2b3c24af8bb1d0abab5a4b3ec732d278c0f3b15e2056b1bb8889992",
+            "updated": "2026-12-10T12:24:10Z"
+          },
+          {
+            "id": 860271792,
+            "name": "luci-app-openweir-1.6.0-r1_arm_cortex-a9_vfpv3-d16.apk",
+            "size": 5355759,
+            "sha256": "964e7ff7e02cc71957088f10d425156076d57f66be7c1e2c9b12affed8820db0",
+            "updated": "2026-12-10T12:24:11Z"
+          },
+          {
+            "id": 860271838,
+            "name": "luci-app-openweir-1.6.0-r1_i386_pentium4.apk",
+            "size": 5400824,
+            "sha256": "11b480822c25353d7e1a681e52894d39bdd129beb76ffb034d687e094783fcd5",
+            "updated": "2026-12-10T12:24:12Z"
+          },
+          {
+            "id": 860271913,
+            "name": "luci-app-openweir-1.6.0-r1_loongarch64_generic.apk",
+            "size": 5343770,
+            "sha256": "67afcee3a739f1b92c21edc5e1624d875d887934c0b6053291cbf9315966e986",
+            "updated": "2026-12-10T12:24:13Z"
+          },
+          {
+            "id": 860271974,
+            "name": "luci-app-openweir-1.6.0-r1_mips_24kc.apk",
+            "size": 5198860,
+            "sha256": "435e0acc5b520d95668018cff85c22f93d3bea50c34e9a877e10591d7f16c3a9",
+            "updated": "2026-12-10T12:24:14Z"
+          },
+          {
+            "id": 860272009,
+            "name": "luci-app-openweir-1.6.0-r1_mipsel_24kc.apk",
+            "size": 5174875,
+            "sha256": "e69937d9c47ade0bbe08c01f68cbe37ff9cecb6e1e9c737f022169331cf97e4d",
+            "updated": "2026-12-10T12:24:15Z"
+          },
+          {
+            "id": 860272052,
+            "name": "luci-app-openweir-1.6.0-r1_riscv64_generic.apk",
+            "size": 5250260,
+            "sha256": "61dd13ab2ced9f045924f2bbb1ab37cc90ba6c6563f53eaa3c090d3cecccc9c6",
+            "updated": "2026-12-10T12:24:16Z"
+          },
+          {
+            "id": 860272120,
+            "name": "luci-app-openweir-1.6.0-r1_x86_64.apk",
+            "size": 5571982,
+            "sha256": "8adf0615cce6eebd8bc26b579e6b45dc9aed5e1f934923ce0722b7ace4bc1c66",
+            "updated": "2026-12-10T12:24:17Z"
+          },
+          {
+            "id": 860271242,
+            "name": "SHA256SUMS",
+            "size": 3190,
+            "sha256": "b96e97d4cd6ea2db40bbd3275a19daf6cdc47a60f934d5d87a938c79c109fa22",
+            "updated": "2026-12-10T12:24:02Z"
+          }
+        ]
+      }
+    ]
+  }
+}

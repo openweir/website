@@ -1,11 +1,13 @@
 ---
 // The download page. Links go to /dl/<repo>/latest/<file>, which always serves the newest
-// release that has the file; versions, sizes and SHA-256 come from /dl/releases.json.
+// release that has the file; versions, sizes and SHA-256 come from the release snapshot
+// the site was built with (src/data/releases.json).
 import Site from '../layouts/Site.astro';
 import Shot from './Shot.astro';
 import platforms from '../data/platforms.json';
 import { base, type Lang } from '../i18n/site';
 import { copy, rows, latest, APP_REPO, GITHUB_MARK, ROUTER_REPO, type PlatformId } from '../i18n/download';
+import { summary, compact, type RepoName } from '../data/releases';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,6 +15,8 @@ const t = copy[lang];
 const b = base(lang);
 const zh = lang === 'zh-CN';
 const icons = platforms as Record<string, string>;
+const release = summary();
+const stars = (repo: RepoName) => release[repo].stars;
 const order: PlatformId[] = ['macos', 'windows', 'linux', 'android', 'ios', 'openwrt'];
 
 // What the script needs to fill the featured download for the detected device.
@@ -44,6 +48,7 @@ const script = {
 <Site lang={lang} title={zh ? '下载 · OpenWeir' : 'Download · OpenWeir'} description={t.description} path="/download/">
   <div data-dl>
     <script type="application/json" id="dl-data" set:html={JSON.stringify(script)} />
+    <script type="application/json" id="release-data" set:html={JSON.stringify(release)} />
 
     <section class="dl-hero">
       <div class="shell dl-grid">
@@ -74,7 +79,7 @@ const script = {
             <a class="gh-link" href={APP_REPO} rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK}/></svg>
               {t.openSource}
-              <span class="star-count" data-stars="app-native" hidden></span>
+              {stars('app-native') > 0 && <span class="star-count">{compact(stars('app-native'), lang)}</span>}
             </a>
           </p>
         </div>
@@ -223,8 +228,8 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
           </div>
           <ul class="repos">
             {[
-              { repo: 'app-native', href: APP_REPO, label: t.source.app },
-              { repo: 'openwrt', href: ROUTER_REPO, label: t.source.router },
+              { repo: 'app-native' as const, href: APP_REPO, label: t.source.app },
+              { repo: 'openwrt' as const, href: ROUTER_REPO, label: t.source.router },
             ].map((r, i) => (
               <li data-reveal style={`--i:${i + 1}`}>
                 <a class="repo card-hover" href={r.href} rel="noopener">
@@ -233,7 +238,7 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
                   <span class="repo-star">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
                     <span class="star-label">{t.star}</span>
-                    <span class="star-count" data-stars={r.repo} hidden></span>
+                    {stars(r.repo) > 0 && <span class="star-count">{compact(stars(r.repo), lang)}</span>}
                   </span>
                 </a>
               </li>
@@ -585,8 +590,7 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
     fields.hidden = false;
   }
 
-  Promise.all([detect(), releases()]).then(([id, rel]) => {
-    feature(id, rel);
-    if (rel) fill(rel);
-  });
+  const rel = releases();
+  if (rel) fill(rel);
+  detect().then((id) => feature(id, rel));
 </script>

@@ -13,19 +13,5 @@
   },
   // Custom domains (openweir.org, www) are bound in the Cloudflare dashboard, not here.
   "workers_dev": false,
-  "preview_urls": false,
-  "env": {
-    // `wrangler deploy --env preview`: the same site on preview.openweir.org, kept out of search engines.
-    "preview": {
-      "name": "openweir-website-preview",
-      "routes": [{ "pattern": "preview.openweir.org", "custom_domain": true }],
-      "assets": {
-        "directory": "./dist",
-        "binding": "ASSETS",
-        "not_found_handling": "404-page",
-        "run_worker_first": true
-      },
-      "vars": { "PREVIEW": "1" }
-    }
-  }
+  "preview_urls": false
 }

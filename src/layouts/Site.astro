@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import { dict, base, other, TELEGRAM, SUPPORT, type Lang } from '../i18n/site';
 import { GITHUB, APP_REPO, GITHUB_MARK } from '../i18n/download';
+import { data, compact } from '../data/releases';
 
 interface Props {
   lang: Lang;
@@ -12,6 +13,7 @@ interface Props {
 }
 const { lang, title, description, path } = Astro.props;
 const t = dict[lang];
+const stars = data['app-native'].stars;
 const b = base(lang);
 const alt = other(lang);
 const altHref = `${base(alt)}${path}`;
@@ -65,7 +67,7 @@ const logo = 'M15.56 54.92L15.56 34.01Q15.56 32.042 17.036 30.566L30.566 17.036Q
           <a class="gh-btn" href={APP_REPO} rel="noopener" aria-label={lang === 'zh-CN' ? 'GitHub 上的 OpenWeir' : 'OpenWeir on GitHub'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK}/></svg>
             <span class="gh-label">GitHub</span>
-            <span class="gh-stars" data-stars="app-native" hidden></span>
+            {stars > 0 && <span class="gh-stars">{compact(stars, lang)}</span>}
           </a>
           <a class="lang-btn hide-s" href={altHref} hreflang={alt} lang={alt}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>{t.switchTo}</a>
           <button class="icon-btn" type="button" data-mode-toggle aria-label={lang === 'zh-CN' ? '切换深浅色' : 'Switch light or dark'}>
@@ -135,9 +137,6 @@ const logo = 'M15.56 54.92L15.56 34.01Q15.56 32.042 17.036 30.566L30.566 17.036Q
     </style>
 
     <script>
-      import { showStars } from '../scripts/releases';
-      showStars(document.documentElement.lang);
-
       const bar = document.querySelector<HTMLElement>('[data-bar]')!;
       const onScroll = () => bar.classList.toggle('is-scrolled', scrollY > 8);
       addEventListener('scroll', onScroll, { passive: true });
