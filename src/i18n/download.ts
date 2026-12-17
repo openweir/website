@@ -13,7 +13,8 @@ export const GITHUB_MARK = 'M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 2
 export type PlatformId = 'macos' | 'windows' | 'linux' | 'android' | 'ios' | 'openwrt';
 
 export interface File { key: string; format: string }
-export interface Row { id: string; files: File[] }
+/** `alt` is the row the featured download offers instead; by default the first other row. */
+export interface Row { id: string; files: File[]; alt?: string }
 
 /** Download rows per desktop and Android platform; ids match the detected system (os-arch). */
 export const rows: Record<'macos' | 'windows' | 'linux' | 'android', Row[]> = {
@@ -29,7 +30,12 @@ export const rows: Record<'macos' | 'windows' | 'linux' | 'android', Row[]> = {
     { id: 'linux-x64', files: [{ key: 'OpenWeir-linux-x64.deb', format: 'DEB' }, { key: 'OpenWeir-linux-x64.rpm', format: 'RPM' }] },
     { id: 'linux-arm64', files: [{ key: 'OpenWeir-linux-arm64.deb', format: 'DEB' }, { key: 'OpenWeir-linux-arm64.rpm', format: 'RPM' }] },
   ],
-  android: [{ id: 'android', files: [{ key: 'OpenWeir-android.apk', format: 'APK' }] }],
+  android: [
+    { id: 'android-arm64', files: [{ key: 'OpenWeir-android-arm64-v8a.apk', format: 'APK' }], alt: 'android' },
+    { id: 'android-arm', files: [{ key: 'OpenWeir-android-armeabi-v7a.apk', format: 'APK' }], alt: 'android' },
+    { id: 'android-x64', files: [{ key: 'OpenWeir-android-x86_64.apk', format: 'APK' }], alt: 'android' },
+    { id: 'android', files: [{ key: 'OpenWeir-android.apk', format: 'APK' }], alt: 'android-arm64' },
+  ],
 };
 
 export function latest(repo: 'app-native' | 'openwrt', key: string) {
@@ -45,7 +51,7 @@ const en = {
   seeAll: 'All platforms',
   forYou: 'For this device',
   downloadFor: (name: string) => `Download for ${name}`,
-  alsoFor: (label: string) => `Download for ${label} instead`,
+  alsoFor: (label: string) => `Download the ${label} version instead`,
   version: (v: string) => `Version ${v}`,
   released: 'Released',
   notes: 'Release notes',
@@ -68,6 +74,9 @@ const en = {
     'windows-arm64': 'Arm64',
     'linux-x64': 'x64',
     'linux-arm64': 'Arm64',
+    'android-arm64': 'arm64-v8a',
+    'android-arm': 'armeabi-v7a',
+    'android-x64': 'x86_64',
     android: 'Universal',
   } as Record<string, string>,
   featuredLabel: {
@@ -77,13 +86,16 @@ const en = {
     'windows-arm64': 'Windows on Arm',
     'linux-x64': 'Linux x64',
     'linux-arm64': 'Linux Arm64',
+    'android-arm64': 'Android arm64-v8a',
+    'android-arm': 'Android armeabi-v7a',
+    'android-x64': 'Android x86_64',
     android: 'Android',
   } as Record<string, string>,
   requires: {
     macos: 'macOS 26 or later',
     windows: 'Windows 10 version 1809 or later',
     linux: 'GTK 4.14 and systemd, as in Ubuntu 24.04, Debian 13, Fedora 40 and later',
-    android: 'Android 8.0 or later, on ARM and x86-64 devices',
+    android: 'Android 8.0 or later. Most phones take arm64‑v8a; if you are not sure, the universal APK installs on any of them.',
     ios: 'iOS and iPadOS 18 or later',
     openwrt: 'OpenWrt 23.05 and 24.10 (.ipk) or 25.12 (.apk)',
   } satisfies Record<PlatformId, string>,
@@ -160,6 +172,9 @@ const zh: Copy = {
     'windows-arm64': 'Arm64',
     'linux-x64': 'x64',
     'linux-arm64': 'Arm64',
+    'android-arm64': 'arm64-v8a',
+    'android-arm': 'armeabi-v7a',
+    'android-x64': 'x86_64',
     android: '通用',
   },
   featuredLabel: {
@@ -169,13 +184,16 @@ const zh: Copy = {
     'windows-arm64': 'Windows Arm 版',
     'linux-x64': 'Linux x64',
     'linux-arm64': 'Linux Arm64',
+    'android-arm64': 'Android arm64-v8a',
+    'android-arm': 'Android armeabi-v7a',
+    'android-x64': 'Android x86_64',
     android: 'Android',
   },
   requires: {
     macos: 'macOS 26 或更高',
     windows: 'Windows 10 1809 或更高',
     linux: '需要 GTK 4.14 和 systemd，例如 Ubuntu 24.04、Debian 13、Fedora 40 及更新版本',
-    android: 'Android 8.0 或更高，ARM 和 x86-64 设备',
+    android: 'Android 8.0 或更高。大多数手机用 arm64‑v8a；拿不准就下载通用版，哪种设备都能装。',
     ios: 'iOS 和 iPadOS 18 或更高',
     openwrt: 'OpenWrt 23.05、24.10（.ipk）或 25.12（.apk）',
   },

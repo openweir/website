@@ -23,7 +23,7 @@ const order: PlatformId[] = ['macos', 'windows', 'linux', 'android', 'ios', 'ope
 const featured = Object.fromEntries(
   Object.entries(rows).flatMap(([platform, list]) =>
     list.map((row) => {
-      const other = list.find((r) => r.id !== row.id);
+      const other = list.find((r) => r.id === row.alt) ?? list.find((r) => r.id !== row.id);
       return [row.id, {
         platform,
         name: t.featuredLabel[row.id],
@@ -414,7 +414,14 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
     const uad = (navigator as Navigator & { userAgentData?: { getHighEntropyValues(h: string[]): Promise<{ architecture?: string }> } }).userAgentData;
     let os: string | null = null;
     if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
-    if (/Android/i.test(ua)) return 'android';
+    if (/Android/i.test(ua)) {
+      // Only an explicit platform names the APK; armv8l is a 32-bit browser on a 64-bit chip, which says nothing about the system.
+      const p = navigator.platform;
+      if (/aarch64|arm64/i.test(p)) return 'android-arm64';
+      if (/armv7l/i.test(p)) return 'android-arm';
+      if (/x86_64/i.test(p)) return 'android-x64';
+      return 'android';
+    }
     if (/Windows/.test(ua)) os = 'windows';
     else if (/Macintosh|Mac OS X/.test(ua)) os = 'macos';
     else if (/Linux|X11/.test(ua) && !/CrOS/.test(ua)) os = 'linux';
