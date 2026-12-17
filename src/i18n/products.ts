@@ -207,7 +207,7 @@ const en: Products = {
         heading: 'OpenWrt routers',
         lead: 'One sign-in on the router covers every device at home.',
         items: [
-          { title: 'Transparent proxy for the whole network', text: 'A LuCI app for OpenWrt 23.05, 24.10 and 25.12 on x86, ARM, MIPS, RISC-V 64 and LoongArch64. TProxy or TUN is chosen automatically, with IPv6.' },
+          { title: 'Transparent proxy for the whole network', text: 'A LuCI app for OpenWrt 23.05 and later on x86, ARM, MIPS, RISC-V 64 and LoongArch64. TProxy or TUN is chosen automatically, with IPv6.' },
           { title: 'Provider sign-in on the router', text: 'Sign in by password, email code or two-factor and see the plan, usage, renewal and devices, or add subscription links and files.' },
           { title: 'Per-device routes', text: 'Choose a route for each device and see each one’s traffic for the day, proxied and direct.' },
           { title: 'Safe by default', text: 'Falls back to direct when the proxy fails, restores its firewall rules if they are wiped, and stopping or uninstalling always restores the network.' },
@@ -415,7 +415,7 @@ const zh: Products = {
         heading: 'OpenWrt 路由器',
         lead: '在路由器上登录一次，家里所有设备都用上。',
         items: [
-          { title: '全网透明代理', text: 'OpenWrt 23.05、24.10 和 25.12 上的 LuCI 插件，支持 x86、ARM、MIPS、RISC-V 64 和 LoongArch64。自动选择 TProxy 或 TUN，支持 IPv6。' },
+          { title: '全网透明代理', text: 'OpenWrt 23.05 及更高版本上的 LuCI 插件，支持 x86、ARM、MIPS、RISC-V 64 和 LoongArch64。自动选择 TProxy 或 TUN，支持 IPv6。' },
           { title: '在路由器上登录服务商', text: '用密码、邮箱验证码或两步验证登录，查看套餐、用量、续费和设备；也可以添加订阅链接和文件。' },
           { title: '按设备分流', text: '给每台设备选择走向，查看每台设备当天的代理和直连流量。' },
           { title: '默认就安全', text: '代理出问题时回到直连，防火墙规则被清掉会自动恢复，停止或卸载总会恢复网络。' },

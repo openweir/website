@@ -27,6 +27,7 @@ const featured = Object.fromEntries(
       return [row.id, {
         platform,
         name: t.featuredLabel[row.id],
+        abi: row.abi,
         button: t.downloadFor(t.short[platform as PlatformId]),
         files: row.files,
         other: other && { id: other.id, text: t.alsoFor(t.rowLabel[other.id]), href: latest('app-native', other.files[0].key) },
@@ -41,6 +42,7 @@ const script = {
   ios: { name: t.names.ios, status: t.ios.status },
   version: t.version('{v}'),
   unavailable: t.unavailable,
+  generic: t.router.generic,
   copy: t.copy,
   copied: t.copied,
 };
@@ -109,10 +111,10 @@ const script = {
               {p in rows && (
                 <ul class="rows">
                   {rows[p as keyof typeof rows].map((row) => (
-                    <li class="row" data-row={row.id}>
+                    <li class="row" data-row={row.id} data-abi={row.abi}>
                       <div class="row-text">
                         <span class="row-name">{t.rowLabel[row.id]}</span>
-                        <span class="row-meta" data-row-meta>{row.files.map((f) => f.format).join(' · ')}</span>
+                        <span class="row-meta" data-row-meta>{[row.abi, ...row.files.map((f) => f.format)].filter(Boolean).join(' · ')}</span>
                       </div>
                       <div class="row-btns">
                         {row.files.map((f) => (
@@ -203,8 +205,8 @@ sudo dnf install ./OpenWeir-*.rpm</code></pre>
           <div class="step" id="openwrt-install" data-reveal>
             <h3 class="h3"><span set:html={icons.openwrt} />{t.names.openwrt}</h3>
             <p>{t.install.steps.openwrt}</p>
-            <pre><code>opkg install ./luci-app-openweir_*.ipk                           # 23.05 / 24.10
-apk add --no-network --allow-untrusted ./luci-app-openweir-*.apk  # 25.12</code></pre>
+            <pre><code>opkg install ./luci-app-openweir_*.ipk                           # 23.05–24.10
+apk add --no-network --allow-untrusted ./luci-app-openweir-*.apk  # 25.12+</code></pre>
             <p>{t.install.steps.openwrtAfter}</p>
           </div>
           <div class="step" id="verify" data-reveal>
@@ -388,6 +390,7 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
   interface Featured {
     platform: string;
     name: string;
+    abi?: string;
     button: string;
     files: { key: string; format: string }[];
     other?: { id: string; text: string; href: string };
@@ -399,6 +402,7 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
     ios: { name: string; status: string };
     version: string;
     unavailable: string;
+    generic: string;
     copy: string;
     copied: string;
   };
@@ -483,7 +487,7 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
       if (rel && !first) return;
       icon.innerHTML = data.icons[f.platform];
       name.textContent = f.name;
-      meta.textContent = [files.map((x) => x.format).join(' · '), first && size(first.size), first && data.version.replace('{v}', first.version)].filter(Boolean).join(' · ');
+      meta.textContent = [f.abi, files.map((x) => x.format).join(' · '), first && size(first.size), first && data.version.replace('{v}', first.version)].filter(Boolean).join(' · ');
       actions.replaceChildren(...files.map((x, i) => button(`/dl/app-native/latest/${x.key}`, files.length > 1 ? `${i === 0 ? f.button : ''} .${x.format.toLowerCase()}`.trim() : f.button, i === 0)));
       if (f.other && (!rel || fileFor(rel, data.featured[f.other.id].files[0].key))) {
         alt.textContent = f.other.text;
@@ -557,11 +561,28 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
         }
         const meta = row.querySelector<HTMLElement>('[data-row-meta]')!;
         const formats = [...row.querySelectorAll<HTMLElement>('[data-file]')].map((a) => a.dataset.file!.split('.').pop()!.toUpperCase());
-        meta.textContent = any ? [formats.join(' · '), ...parts].join(' · ') : data.unavailable;
+        meta.textContent = any ? [row.dataset.abi, formats.join(' · '), ...parts].filter(Boolean).join(' · ') : data.unavailable;
       }
       if (card.dataset.platform !== 'openwrt') shaList(card, used);
     }
     router(rel);
+  }
+
+  /** OpenWrt package architectures (DISTRIB_ARCH) by CPU family, in picker order. */
+  const families: [RegExp, string][] = [
+    [/^aarch64_/, 'Arm64'], [/^arm_/, 'Arm32'], [/^x86_64$/, 'x64'], [/^i386_/, 'x86'],
+    [/^mips_/, 'MIPS'], [/^mipsel_/, 'MIPSel'], [/^riscv64_/, 'RISC-V 64'], [/^loongarch64_/, 'LoongArch64'],
+  ];
+  const family = (a: string) => families.find(([re]) => re.test(a))?.[1] ?? a.split('_')[0];
+
+  /** The core an architecture is built for: aarch64_cortex-a53 → Cortex-A53, arm_arm926ej-s → ARM926EJ-S. */
+  function core(a: string): string {
+    const [base, c] = a.split('_');
+    if (a === 'x86_64' || !c || c === base) return '';
+    if (c === 'generic') return data.generic;
+    if (/^cortex-a\d+$/.test(c)) return c.replace('cortex-a', 'Cortex-A');
+    if (/^arm\d/.test(c)) return c.toUpperCase();
+    return ({ pentium4: 'Pentium 4', '24kc': '24Kc' } as Record<string, string>)[c] ?? c;
   }
 
   function router(rel: Releases) {
@@ -578,17 +599,24 @@ sha256sum OpenWeir-*.deb         # {t.install.checkCmds.linux}</code></pre>
     const archs = (e: string) => Object.keys(repo.files)
       .map((k) => k.match(new RegExp(`^luci-app-openweir_(.+)\\.${e}$`))?.[1])
       .filter((a): a is string => !!a)
-      .sort();
+      .sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
     const update = () => {
       const list = archs(ext.value);
       const keep = arch.value || 'aarch64_cortex-a53';
-      arch.replaceChildren(...list.map((a) => new Option(a, a, false, a === keep)));
+      const groups = new Map<string, HTMLOptGroupElement>();
+      for (const [, name] of families) groups.set(name, Object.assign(document.createElement('optgroup'), { label: name }));
+      for (const a of list) {
+        const name = family(a);
+        if (!groups.has(name)) groups.set(name, Object.assign(document.createElement('optgroup'), { label: name }));
+        groups.get(name)!.append(new Option(a, a, false, a === keep));
+      }
+      arch.replaceChildren(...[...groups.values()].filter((g) => g.children.length));
       const key = `luci-app-openweir_${arch.value}.${ext.value}`;
       const f = repo.files[key];
       if (!f) return;
       link.href = `/dl/openwrt/latest/${key}`;
-      name.textContent = arch.value;
-      meta.textContent = `.${ext.value.toUpperCase()} · ${size(f.size)}`;
+      name.textContent = [family(arch.value), core(arch.value)].filter(Boolean).join(' · ');
+      meta.textContent = `${arch.value} · ${ext.value.toUpperCase()} · ${size(f.size)}`;
       shaList(card, [f]);
     };
     ext.addEventListener('change', update);

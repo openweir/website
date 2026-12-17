@@ -13,8 +13,9 @@ export const GITHUB_MARK = 'M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 2
 export type PlatformId = 'macos' | 'windows' | 'linux' | 'android' | 'ios' | 'openwrt';
 
 export interface File { key: string; format: string }
-/** `alt` is the row the featured download offers instead; by default the first other row. */
-export interface Row { id: string; files: File[]; alt?: string }
+/** `abi` is the Android ABI a row's APK is built for, shown beside its format; `alt` is the row the
+ *  featured download offers instead, by default the first other row. */
+export interface Row { id: string; files: File[]; abi?: string; alt?: string }
 
 /** Download rows per desktop and Android platform; ids match the detected system (os-arch). */
 export const rows: Record<'macos' | 'windows' | 'linux' | 'android', Row[]> = {
@@ -31,9 +32,9 @@ export const rows: Record<'macos' | 'windows' | 'linux' | 'android', Row[]> = {
     { id: 'linux-arm64', files: [{ key: 'OpenWeir-linux-arm64.deb', format: 'DEB' }, { key: 'OpenWeir-linux-arm64.rpm', format: 'RPM' }] },
   ],
   android: [
-    { id: 'android-arm64', files: [{ key: 'OpenWeir-android-arm64-v8a.apk', format: 'APK' }], alt: 'android' },
-    { id: 'android-arm', files: [{ key: 'OpenWeir-android-armeabi-v7a.apk', format: 'APK' }], alt: 'android' },
-    { id: 'android-x64', files: [{ key: 'OpenWeir-android-x86_64.apk', format: 'APK' }], alt: 'android' },
+    { id: 'android-arm64', abi: 'arm64-v8a', files: [{ key: 'OpenWeir-android-arm64-v8a.apk', format: 'APK' }], alt: 'android' },
+    { id: 'android-arm', abi: 'armeabi-v7a', files: [{ key: 'OpenWeir-android-armeabi-v7a.apk', format: 'APK' }], alt: 'android' },
+    { id: 'android-x64', abi: 'x86_64', files: [{ key: 'OpenWeir-android-x86_64.apk', format: 'APK' }], alt: 'android' },
     { id: 'android', files: [{ key: 'OpenWeir-android.apk', format: 'APK' }], alt: 'android-arm64' },
   ],
 };
@@ -74,9 +75,9 @@ const en = {
     'windows-arm64': 'Arm64',
     'linux-x64': 'x64',
     'linux-arm64': 'Arm64',
-    'android-arm64': 'arm64-v8a',
-    'android-arm': 'armeabi-v7a',
-    'android-x64': 'x86_64',
+    'android-arm64': 'Arm64',
+    'android-arm': 'Arm32',
+    'android-x64': 'x64',
     android: 'Universal',
   } as Record<string, string>,
   featuredLabel: {
@@ -86,18 +87,18 @@ const en = {
     'windows-arm64': 'Windows on Arm',
     'linux-x64': 'Linux x64',
     'linux-arm64': 'Linux Arm64',
-    'android-arm64': 'Android arm64-v8a',
-    'android-arm': 'Android armeabi-v7a',
-    'android-x64': 'Android x86_64',
+    'android-arm64': 'Android Arm64',
+    'android-arm': 'Android Arm32',
+    'android-x64': 'Android x64',
     android: 'Android',
   } as Record<string, string>,
   requires: {
     macos: 'macOS 26 or later',
     windows: 'Windows 10 version 1809 or later',
     linux: 'GTK 4.14 and systemd, as in Ubuntu 24.04, Debian 13, Fedora 40 and later',
-    android: 'Android 8.0 or later. Most phones take arm64‑v8a; if you are not sure, the universal APK installs on any of them.',
+    android: 'Android 8.0 or later. Most phones take Arm64; if you are not sure, the universal APK installs on any of them.',
     ios: 'iOS and iPadOS 18 or later',
-    openwrt: 'OpenWrt 23.05 and 24.10 (.ipk) or 25.12 (.apk)',
+    openwrt: 'OpenWrt 23.05–24.10 (.ipk), or 25.12 and later (.apk)',
   } satisfies Record<PlatformId, string>,
   ios: {
     status: 'Coming soon to the App Store',
@@ -106,10 +107,11 @@ const en = {
   router: {
     release: 'OpenWrt release',
     releases: [
-      { id: 'ipk', label: '23.05 or 24.10', ext: 'ipk' },
-      { id: 'apk', label: '25.12', ext: 'apk' },
+      { id: 'ipk', label: '23.05–24.10', ext: 'ipk' },
+      { id: 'apk', label: '25.12 and later', ext: 'apk' },
     ],
     arch: 'Router architecture',
+    generic: 'Generic',
     archHint: 'Find it with grep DISTRIB_ARCH /etc/openwrt_release',
     all: 'All packages on GitHub',
   },
@@ -172,9 +174,9 @@ const zh: Copy = {
     'windows-arm64': 'Arm64',
     'linux-x64': 'x64',
     'linux-arm64': 'Arm64',
-    'android-arm64': 'arm64-v8a',
-    'android-arm': 'armeabi-v7a',
-    'android-x64': 'x86_64',
+    'android-arm64': 'Arm64',
+    'android-arm': 'Arm32',
+    'android-x64': 'x64',
     android: '通用',
   },
   featuredLabel: {
@@ -184,18 +186,18 @@ const zh: Copy = {
     'windows-arm64': 'Windows Arm 版',
     'linux-x64': 'Linux x64',
     'linux-arm64': 'Linux Arm64',
-    'android-arm64': 'Android arm64-v8a',
-    'android-arm': 'Android armeabi-v7a',
-    'android-x64': 'Android x86_64',
+    'android-arm64': 'Android Arm64',
+    'android-arm': 'Android Arm32',
+    'android-x64': 'Android x64',
     android: 'Android',
   },
   requires: {
     macos: 'macOS 26 或更高',
     windows: 'Windows 10 1809 或更高',
     linux: '需要 GTK 4.14 和 systemd，例如 Ubuntu 24.04、Debian 13、Fedora 40 及更新版本',
-    android: 'Android 8.0 或更高。大多数手机用 arm64‑v8a；拿不准就下载通用版，哪种设备都能装。',
+    android: 'Android 8.0 或更高。大多数手机用 Arm64；拿不准就下载通用版，哪种设备都能装。',
     ios: 'iOS 和 iPadOS 18 或更高',
-    openwrt: 'OpenWrt 23.05、24.10（.ipk）或 25.12（.apk）',
+    openwrt: 'OpenWrt 23.05–24.10（.ipk），或 25.12 及更高（.apk）',
   },
   ios: {
     status: 'App Store 即将上架',
@@ -204,10 +206,11 @@ const zh: Copy = {
   router: {
     release: 'OpenWrt 版本',
     releases: [
-      { id: 'ipk', label: '23.05 或 24.10', ext: 'ipk' },
-      { id: 'apk', label: '25.12', ext: 'apk' },
+      { id: 'ipk', label: '23.05–24.10', ext: 'ipk' },
+      { id: 'apk', label: '25.12 及更高', ext: 'apk' },
     ],
     arch: '路由器架构',
+    generic: '通用',
     archHint: '用 grep DISTRIB_ARCH /etc/openwrt_release 查看',
     all: '在 GitHub 上查看全部安装包',
   },
