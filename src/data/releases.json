@@ -3,6 +3,14 @@
     "stars": 8,
     "releases": [
       {
+        "tag": "v1.6.0",
+        "version": "1.6.0",
+        "prerelease": false,
+        "published": "2026-12-19T23:26:19Z",
+        "page": "https://github.com/openweir/app-native/releases/tag/v1.6.0",
+        "assets": []
+      },
+      {
         "tag": "v1.5.0",
         "version": "1.5.0",
         "prerelease": false,
@@ -623,141 +631,6 @@
             "size": 47870907,
             "sha256": "0cb98d09c0672b1b36b67756ad8caa3f80681399b3b02ea68ee536b2f2dfad6e",
             "updated": "2026-12-16T19:20:38Z"
-          }
-        ]
-      },
-      {
-        "tag": "v1.1.0",
-        "version": "1.1.0",
-        "prerelease": false,
-        "published": "2026-12-16T11:33:41Z",
-        "page": "https://github.com/openweir/app-native/releases/tag/v1.1.0",
-        "assets": [
-          {
-            "id": 890383542,
-            "name": "latest.json",
-            "size": 1603,
-            "sha256": "698aa05b037991a5622b83e5dc1e59f7a9e30c180b8eb7d4e9440694a6fb1699",
-            "updated": "2026-12-16T12:30:58Z"
-          },
-          {
-            "id": 890383462,
-            "name": "latest.json.sig",
-            "size": 89,
-            "sha256": "d9adbc28567120d049b6274361dd1e6e6a8a7bdeba4485b2fb7018fc4e495c22",
-            "updated": "2026-12-16T12:30:57Z"
-          },
-          {
-            "id": 890240698,
-            "name": "OpenWeir-1.1.0-android.aab",
-            "size": 255082744,
-            "sha256": "1fc6be16f4d2bff84c33f985b22e25aa5208a7049e88c493edb4510973e22987",
-            "updated": "2026-12-16T11:53:29Z"
-          },
-          {
-            "id": 890240696,
-            "name": "OpenWeir-1.1.0-android.apk",
-            "size": 332138125,
-            "sha256": "c582fbd97cd33e9f360a800002a081dc30bae1ceee77a29ea76c4d4575fdd94c",
-            "updated": "2026-12-16T11:53:33Z"
-          },
-          {
-            "id": 890204703,
-            "name": "OpenWeir-1.1.0-linux-aarch64.tar.gz",
-            "size": 90626851,
-            "sha256": "6c185b72c5d8a16e89fb3571a7b7e4083019c54bf01d343001776ae15ed10192",
-            "updated": "2026-12-16T11:43:49Z"
-          },
-          {
-            "id": 890204699,
-            "name": "OpenWeir-1.1.0-linux-arm64.deb",
-            "size": 44943254,
-            "sha256": "9315556a7dfe26241fadb2d475bf977f4f8f379800fa48f3011b1c69e8abde46",
-            "updated": "2026-12-16T11:43:53Z"
-          },
-          {
-            "id": 890204695,
-            "name": "OpenWeir-1.1.0-linux-arm64.rpm",
-            "size": 46088091,
-            "sha256": "ca939f6e4cba0492dd7ca1b255cedb89f59ac5dc0ce4ef5364c73cf196205fe6",
-            "updated": "2026-12-16T11:43:47Z"
-          },
-          {
-            "id": 890215367,
-            "name": "OpenWeir-1.1.0-linux-x64.deb",
-            "size": 48369372,
-            "sha256": "0492406d1fd87074156f868f067855a2a684efd5ecdc56bfd608d4905990f05d",
-            "updated": "2026-12-16T11:46:36Z"
-          },
-          {
-            "id": 890215355,
-            "name": "OpenWeir-1.1.0-linux-x64.rpm",
-            "size": 49807609,
-            "sha256": "3cdd2c461fc309529ce33c770185b3826d6fe7ff2ebb153ef3cf5b0f2298acaf",
-            "updated": "2026-12-16T11:46:36Z"
-          },
-          {
-            "id": 890215370,
-            "name": "OpenWeir-1.1.0-linux-x86_64.tar.gz",
-            "size": 97916882,
-            "sha256": "e46717ed9f65df35627981595cfce7e589aed76c3678e54f99999849b0ddb50a",
-            "updated": "2026-12-16T11:46:38Z"
-          },
-          {
-            "id": 890261077,
-            "name": "OpenWeir-1.1.0-macos-arm64.dmg",
-            "size": 47985638,
-            "sha256": "9f5a081afd46188aa3fb000428ab57f9386c4f813e7ebc8970943dae3de1ae46",
-            "updated": "2026-12-16T11:58:50Z"
-          },
-          {
-            "id": 890378329,
-            "name": "OpenWeir-1.1.0-macos-x64.dmg",
-            "size": 53629267,
-            "sha256": "31dee23b288d5215573ebb73b38815bb7c559f79fadf74c3e04ca176b1fa045a",
-            "updated": "2026-12-16T12:29:51Z"
-          },
-          {
-            "id": 890263600,
-            "name": "OpenWeir-1.1.0-windows-aarch64.zip",
-            "size": 36204706,
-            "sha256": "033f53839909a4cfba951d39733f017f0de63275a98710be8257ecc137628bda",
-            "updated": "2026-12-16T11:59:32Z"
-          },
-          {
-            "id": 890263579,
-            "name": "OpenWeir-1.1.0-windows-arm64.msi",
-            "size": 36204544,
-            "sha256": "d7209523738f1c76d84c297e17a9c000183c23e16f47cbd1e0babce04782f693",
-            "updated": "2026-12-16T11:59:33Z"
-          },
-          {
-            "id": 890276474,
-            "name": "OpenWeir-1.1.0-windows-x64.msi",
-            "size": 41070592,
-            "sha256": "84b0dd379ed5fedf866b90a9bc293e825082975fbfd81167093cdc1112547797",
-            "updated": "2026-12-16T12:02:43Z"
-          },
-          {
-            "id": 890276470,
-            "name": "OpenWeir-1.1.0-windows-x86_64.zip",
-            "size": 41070750,
-            "sha256": "c8270ff80b86d752446ef33c2e9ef330b5af99ead3a8d849d570fa1be9b25024",
-            "updated": "2026-12-16T12:02:42Z"
-          },
-          {
-            "id": 890261056,
-            "name": "OpenWeir-for-Mac-1.1.0-macos-aarch64.tar.gz",
-            "size": 42983073,
-            "sha256": "5fa1e921d704768be3baf2dd5b736ce241ec4e5883f25afea13419c8fada81a2",
-            "updated": "2026-12-16T11:58:51Z"
-          },
-          {
-            "id": 890378320,
-            "name": "OpenWeir-for-Mac-1.1.0-macos-x86_64.tar.gz",
-            "size": 47832973,
-            "sha256": "778a83cda440b0eede50897b974b959395322e118c3f12b80e13f1bd6a227423",
-            "updated": "2026-12-16T12:29:40Z"
           }
         ]
       }
