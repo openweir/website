@@ -10,6 +10,20 @@
         "page": "https://github.com/openweir/app-native/releases/tag/v1.10.0",
         "assets": [
           {
+            "id": 925509925,
+            "name": "latest.json",
+            "size": 2017,
+            "sha256": "818a98c654e4a87b8494d76c288ea7d857b1b734d98682d6d58de0692ee299cc",
+            "updated": "2026-12-23T03:29:31Z"
+          },
+          {
+            "id": 925509853,
+            "name": "latest.json.sig",
+            "size": 89,
+            "sha256": "29f9508175975ef2c958a2a28cb5b82dda93329ed13c2fb3e81c30572578ecd3",
+            "updated": "2026-12-23T03:29:29Z"
+          },
+          {
             "id": 925418216,
             "name": "OpenWeir-1.10.0-android-arm64-v8a.apk",
             "size": 37727510,
@@ -134,6 +148,13 @@
             "size": 44094427,
             "sha256": "695d6dbff9193a1ec9df1eb1c6fd03641a5f50c55799df2f28756cfe9f381cdb",
             "updated": "2026-12-23T03:05:14Z"
+          },
+          {
+            "id": 925505755,
+            "name": "OpenWeir-for-Mac-1.10.0-macos-x86_64.tar.gz",
+            "size": 49044805,
+            "sha256": "81e461a1f9b2132a15b7aa8d1fb710a633a9f3e144a504fa13a31ce34e68822a",
+            "updated": "2026-12-23T03:28:27Z"
           }
         ]
       },
