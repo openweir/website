@@ -4,16 +4,16 @@ title: 隐私政策
 description: OpenWeir 应用会发送什么、发给谁，以及在你的设备上保存什么。
 ---
 
-**2026 年 12 月 15 日起生效。**
+**2026 年 12 月 25 日起生效。**
 
-本政策适用于 iPhone、iPad、Mac、Windows、Linux 和 OpenWrt 路由器上的 OpenWeir 应用。openweir.org 网站不设 Cookie，也不做统计。网站上的下载文件取自应用在 GitHub 上公开发布的版本，经 Cloudflare 分发；OpenWeir 不记录谁下载了什么。
+本政策适用于 iPhone、iPad、Android、Mac、Windows、Linux 和 OpenWrt 路由器上的 OpenWeir 应用。openweir.org 网站不设 Cookie，也不做统计。网站上的下载文件取自应用在 GitHub 上公开发布的版本，经 Cloudflare 分发；OpenWeir 不记录谁下载了什么。
 
 ## 简要说明
 
 - OpenWeir 本身没有账户系统，也没有接收应用数据的服务器。
-- 应用里没有统计、广告、追踪或崩溃上报代码。
+- 应用里没有统计、广告或追踪代码，也不会上传崩溃报告或日志。
 - 你的网络流量从设备直接发往你添加的订阅里的代理服务器，OpenWeir 看不到。
-- 应用会自行访问少数公共服务：下载订阅需要的文件、显示旗帜和地图上的位置，以及你开启的功能。下面逐一列出。
+- 应用会自行访问少数公共服务：下载订阅需要的文件、显示旗帜、你的位置和服务器的出口所在地，以及你开启的功能。下面逐一列出。
 
 ## 服务商不是 OpenWeir
 
@@ -21,7 +21,7 @@ description: OpenWeir 应用会发送什么、发给谁，以及在你的设备�
 
 ## 你的网络流量
 
-连接后，系统 VPN（iPhone、iPad 和 Mac 上是网络扩展，Windows 和 Linux 上是系统服务）把流量交给设备上的 OpenWeir 引擎。引擎按你的分流规则，把流量直接发出，或经订阅里的代理服务器发出。和任何代理或 VPN 一样，这些服务器及其运营者能看到经过它们的流量。OpenWeir 收不到其中任何内容。
+连接后，系统 VPN（iPhone、iPad 和 Mac 上是网络扩展，Android 上是 VPN 服务，Windows 和 Linux 上是系统服务）把流量交给设备上的 OpenWeir 引擎。引擎按你的分流规则，把流量直接发出，或经订阅里的代理服务器发出。和任何代理或 VPN 一样，这些服务器及其运营者能看到经过它们的流量。OpenWeir 收不到其中任何内容。
 
 域名按订阅或应用里的 DNS 设置解析。两者都没设置时，默认使用阿里（AliDNS）、腾讯（DNSPod）、Cloudflare 和 Google 的加密 DNS 服务，它们会看到被查询的域名。
 
@@ -31,29 +31,29 @@ description: OpenWeir 应用会发送什么、发给谁，以及在你的设备�
 
 | 时机 | 发往 | 内容 | 平台 |
 | --- | --- | --- | --- |
-| 添加或更新订阅 | 订阅链接所在的服务器 | 一次普通的下载请求：订阅链接（常含令牌）和 User-Agent `OpenWeir/<版本> (<系统>) clash.meta`。应用打开期间，订阅默认每 12 小时更新一次，或按服务商建议的间隔。 | 全部 |
-| 配置用到的规则集和 GeoIP/GeoSite 数据 | jsDelivr 及其镜像（`cdn.jsdmirror.com`、`cdn.jsdelivr.net`、`fastly.jsdelivr.net`、`gcore.jsdelivr.net`、`testingcf.jsdelivr.net`）、GitHub（`github.com`、`raw.githubusercontent.com`），或配置里写的地址 | 请求公开文件，User-Agent 为 `openweir-packet-engine/<版本>`。规则集每天更新，GeoIP/GeoSite 数据每周更新。不带订阅内容。 | 全部 |
-| 路由模板 | 同上的 jsDelivr 主机和 GitHub | 最多每 6 小时请求一次公开的路由模板，不带订阅内容。iPhone 和 iPad 上模板内置在应用里，不下载。 | Mac、Windows、Linux |
+| 添加或更新订阅 | 订阅链接所在的服务器 | 一次普通的下载请求：订阅链接（常含令牌）和 User-Agent `OpenWeir/<版本> (<系统>) clash.meta`。自动更新默认关闭；开启后，应用运行期间订阅每 6 小时更新一次，间隔可以修改。 | 全部 |
+| 配置用到的规则集和 GeoIP/GeoSite 数据 | jsDelivr 及其镜像（`cdn.jsdelivr.net`、`fastly.jsdelivr.net`、`gcore.jsdelivr.net`、`testingcf.jsdelivr.net`、`cdn.jsdmirror.com`、`cdn.jsdmirror.cn`）、GitHub（`github.com`、`raw.githubusercontent.com`）及其镜像 `gh-proxy.com`，或配置里写的地址 | 请求公开文件。请求规则集时带引擎的 User-Agent（iPhone 和 iPad 上是 `openweir-packet-engine/<版本>`，其他平台是 `clash.meta/<版本>`），默认每天更新。GeoIP/GeoSite 数据在 Mac、Windows 和 Linux 上每天更新，在 Android 上每周更新；iPhone 和 iPad 上以规则集的形式下载。不带订阅内容。 | 全部 |
+| 路由模板 | 同上的 jsDelivr 主机和 GitHub | 请求公开的路由模板和其中的地区表，不带订阅内容，最多每 6 小时一次，订阅更新后也会请求。iPhone 和 iPad 上模板内置在应用里，只检查地区表；你点 **检查模板更新** 时才下载模板。 | 全部 |
 | 第一次显示某个地区的旗帜 | 同上的 jsDelivr 主机和 GitHub | 请求这个地区的旗帜图片。每面旗帜只下载一次，之后保存在设备上。 | 全部 |
-| 在首页地图上显示你的位置 | freeipapi.com（`free.freeipapi.com`） | 应用启动时和未连接期间，从设备直接发出（不经代理）的请求。对方返回你的 IP 地址的大致位置和网络。结果只保存在内存里，只用来绘制地图。 | 全部 |
-| 延迟测试 | 配置里的测速地址，默认 `www.gstatic.com`（Google），经每台代理服务器 | 经每台服务器发一个很小的请求，测量延迟。 | 全部 |
-| 打开服务商登录 | GitHub（`raw.githubusercontent.com`），或 jsDelivr 及其镜像；然后是列表里各服务商的网站 | 下载 openweir/assets 仓库里公开的服务商列表，再下载各服务商的标志。登录了服务商期间，应用每次运行都会下载一次列表和标志。 | 全部 |
+| 在首页显示你的位置 | Cloudflare（`1.1.1.1`、`1.0.0.1` 或 `openweir.org`，后者也由 Cloudflare 的网络应答）和 ip-api.com | 应用启动时和断开连接后，从设备直接发出（不经代理）的请求，至多每分钟一次。Cloudflare 返回你的 IP 地址和国家，ip-api.com 返回所在城市。结果只保存在内存里，只用于首页。 | 全部 |
+| 显示服务器的出口所在地 | Cloudflare（`cp.cloudflare.com` 或 `openweir.org`）和 ip-api.com | 请求经服务器发出，所以对方看到的是服务器的出口地址，不是你的。连接或切换时查询正在使用的服务器；测速或订阅更新后，查询名称看不出地区的服务器。发给 ip-api.com 的一个请求里可能列出最多 100 台服务器的出口地址。不会发送服务器的名称、地址和凭据。 | 全部 |
+| 延迟测试 | 配置或设置里的测速地址，默认 `www.gstatic.com`（Google），经每台代理服务器 | 经每台服务器发一个很小的请求，测量延迟。如果在设置里选了 TCP 或 ICMP 方式，则由设备直接连接每台服务器。 | 全部 |
+| 打开服务商登录 | jsDelivr 及其镜像或 GitHub（`raw.githubusercontent.com`）；然后是列表里各服务商标志的地址 | 下载 openweir/assets 仓库里公开的服务商列表，再下载各服务商的标志。登录了服务商期间，应用每次运行都会下载一次列表和标志。 | 全部 |
 | 已登录服务商 | 只有这个服务商（你输入的地址） | 见下面的「服务商账户」。 | 全部 |
-| 配置使用 Cloudflare WARP 出口时 | Cloudflare（`api.cloudflareclient.com`） | 注册时发送新生成的公钥、随机的设备标识、时间和语言 `en-US`。iPhone 和 iPad 上这个请求从设备直接发出；桌面端经你选择的代理服务器发出。之后经 WARP 出口的流量由 Cloudflare 按其隐私政策处理。 | 全部 |
-| 开启 VPN Gate 出口时 | VPN Gate（`www.vpngate.net`）及其志愿者服务器 | 经你选择的代理服务器下载公开的服务器列表。之后经这个出口的流量由志愿者运营的服务器转发。 | Mac、Windows、Linux |
-| 添加组网时 | 该网络的控制服务器（各平台都有 Tailscale；桌面端另有 ZeroTier 和 EasyTier）以及网络里的其他设备 | 该网络连接设备所需的数据，适用该服务的隐私政策。 | 全部 |
-| 开启 iCloud 备份时 | Apple（CloudKit），存进你自己 iCloud 账户的私有数据库 | 订阅、分流方案和设置的快照，以及一段简短说明（大小、时间、应用版本、系统、数量）。有改动后不久就会备份。应用也会检查 iCloud 是否可用。 | iPhone、iPad、Mac |
-| 登录 Google Drive 备份时 | Google（`accounts.google.com`、`oauth2.googleapis.com`、`www.googleapis.com`） | 同样的快照，存进你自己 Google 云端硬盘里只有本应用能看到的隐藏文件夹。退出登录时撤销应用的访问权限。 | Mac、Windows、Linux |
-| 检查更新 | GitHub（`api.github.com`、`github.com`） | 一次不带任何账户信息的请求；安装包和校验文件也从 GitHub 下载。自动检查可以关闭。iPhone 和 iPad 由 App Store 更新。 | Mac、Windows、Linux |
+| 配置使用 Cloudflare WARP 出口时 | Cloudflare（`api.cloudflareclient.com`） | 注册时发送新生成的公钥、随机的设备标识、时间，以及对所有人都相同的设备类型和语言（`en-US`）。请求经你选择的代理服务器或策略组发出。之后经 WARP 出口的流量由 Cloudflare 按其隐私政策处理。 | 全部 |
+| 开启 VPN Gate 出口时 | VPN Gate（`www.vpngate.net`）及其志愿者服务器 | 经你选择的代理服务器下载公开的服务器列表。之后经这个出口的流量由志愿者运营的服务器转发。 | Mac、Windows、Linux、Android |
+| 添加组网时 | 该网络的控制服务器（各平台都有 Tailscale；Mac、Windows、Linux 和 Android 另有 ZeroTier 和 EasyTier）以及网络里的其他设备 | 该网络连接设备所需的数据，适用该服务的隐私政策。 | 全部 |
+| 开启 iCloud 备份时 | Apple（CloudKit），存进你自己 iCloud 账户的私有数据库 | 订阅、服务商账户（地址、名称和账户名，不含登录令牌）、覆写、分流方案、组网和设置的快照，以及一段简短说明（大小、时间、应用版本、系统、数量）。有改动后不久就会备份。应用也会检查 iCloud 是否可用。 | iPhone、iPad、Mac |
+| 检查更新 | GitHub（`github.com`）及其镜像 `gh-proxy.com`；iPhone 和 iPad 上是 Apple（`itunes.apple.com`） | 每天一次不带任何账户信息的请求；安装包也从上述 GitHub 地址下载。Mac、Windows 和 Linux 上可以改为每周检查，或关闭自动检查。iPhone 和 iPad 上的请求注明是哪个应用和设备所在的地区，更新从 App Store 安装。 | 全部 |
 
-GitHub、jsDelivr 及其镜像、freeipapi.com、Google、Cloudflare、VPN Gate、组网服务、Apple 和服务商收到数据后如何处理，适用它们各自的隐私政策。
+GitHub、jsDelivr、它们的镜像、ip-api.com、Google、Cloudflare、VPN Gate、组网服务、Apple 和服务商收到数据后如何处理，适用它们各自的隐私政策。
 
 ## 服务商账户
 
 只有在你选择登录后，应用才会联系你输入地址的服务商：
 
 - **登录**：先读取服务商公开的站点信息、登录方式和人机验证设置，再发送邮箱或用户名和密码，或邮箱验证码；开启了两步验证时还有验证码。
-- **每个请求**都带你的 IP 地址、注明应用版本和系统的 User-Agent、应用语言（`en-US` 或 `zh-CN`）、注明平台的请求头；登录后还带登录令牌。令牌只发往这个服务商的地址，不跟随重定向。
+- **每个请求**都带你的 IP 地址、注明应用版本和系统的 User-Agent、应用语言（如 `zh-CN`）、注明平台的请求头；登录后还带登录令牌。令牌只发往这个服务商的地址，不跟随重定向。
 - **同步**：读取你的订阅及其状态（套餐、用量、到期、设备）并下载配置。应用运行期间至少每 30 分钟一次，打开应用或账户页面时也会同步。
 - **退出登录**：请求服务商结束会话，并删除设备上的令牌。
 
@@ -61,41 +61,50 @@ GitHub、jsDelivr 及其镜像、freeipapi.com、Google、Cloudflare、VPN Gate�
 
 ## 保存在设备上的数据
 
-应用在设备上保存以下内容，存放在只有 OpenWeir 和系统能读取的位置。iPhone 和 iPad 上是应用自己的容器，以及只与本应用的扩展和小组件共享的 App Group。
+应用在设备上保存以下内容。iPhone、iPad 和 Android 上存放在应用自己的存储空间里，其他应用无法读取；iPhone 和 iPad 上还包括只与本应用的扩展和小组件共享的 App Group。Mac、Windows 和 Linux 上存放在你的用户账户下的应用文件夹，以及应用的系统扩展或系统服务的文件夹里。
 
-- **订阅、分流方案、覆写和设置**，在本地数据库里。登录过的服务商账户也在这里：地址、站点名、账户名（常是邮箱）、服务商那边的用户 id，以及上次同步的订阅状态。
-- **凭据**，如服务商登录令牌、WARP 账户和组网密钥，保存在系统钥匙串或凭据库（Apple 平台的钥匙串、Windows 凭据管理器、Linux 的 Secret Service）。你为应用的本地代理和组网设置的密码，也会写进应用容器里隧道的设置文件，这样隧道不打开应用也能启动。
-- **当前使用的配置**，包括订阅里的服务器凭据，用于重启后或按需重新连接。
+- **订阅、分流方案、覆写和设置**，在本地数据库里。登录过的服务商账户也在这里：地址、站点名、账户名（常是邮箱）、服务商那边的用户 id，以及上次同步的订阅状态。查到的服务器出口地址、国家和城市也在这里。
+- **凭据**，如服务商登录令牌、WARP 账户、组网密钥和共享本地代理的密码，保存在系统钥匙串或凭据库（Apple 平台的钥匙串、Windows 凭据管理器、Linux 的 Secret Service、Android 上由 Android Keystore 加密的存储）。
+- **订阅内容，以及 iPhone 和 iPad 上当前使用的配置**，包括其中用到的凭据，比如订阅里服务器的凭据，用于重启后或按需重新连接。
 - **下载的公开文件**：规则集、GeoIP/GeoSite 数据、旗帜和服务商标志。
-- **诊断文件**：引擎日志，记录警告和错误，比如连接失败及其目标地址；以及最多 2,048 个最近解析过的域名，用来把地址对应回域名。更详细的「记录连接和日志」选项默认关闭，开启后记录的内容也只在内存里。
+- **诊断记录**：引擎的警告和错误，比如连接失败及其目标地址，iPhone 和 iPad 上写进日志文件，其他平台只在内存里；以及最近解析过的域名，用来把地址对应回域名（iPhone 和 iPad 上最多 2,048 个）。更详细的「记录连接与日志」选项默认关闭，开启后记录的内容也只在内存里。
+- **崩溃报告**：Mac、Windows、Linux 和 Android 上引擎的崩溃报告，最多 20 份，保留 30 天。它们不会被发送，你可以在设置里导出或清除。
 - **你导出的文件**，比如备份和日志，保存在你选择的位置。备份没有加密，请妥善保管。
 
 在 iPhone 和 iPad 上，小组件、实时活动和控制中心会显示连接状态、地区或服务器名称以及订阅名称，这些可能出现在锁定屏幕上。
 
-删除应用会删除以上全部内容。你备份到 iCloud、Google Drive 或文件里的内容会一直保留，直到你自己删除。
+在 iPhone、iPad 和 Android 上，删除应用会删除以上全部内容，但 iOS 和 iPadOS 可能保留应用的钥匙串项目；要删除其中的登录令牌，请先退出登录服务商。在 Mac、Windows 和 Linux 上，卸载应用后，它的文件夹和保存的凭据会留在电脑上，直到你自己删除。你备份到 iCloud 或文件里的内容会一直保留，直到你自己删除。
 
 
 ## OpenWrt 路由器应用
 
 路由器应用运行在你的路由器上，通过浏览器里的 LuCI 页面管理。它会联系：
 
-- **订阅服务器**：你添加的链接（默认每 6 小时更新）；登录后还有 **你的服务商**，请求带 User-Agent `OpenWeir/<版本> (OpenWrt)` 和登录令牌。
-- **GitHub 和 jsDelivr**：下载路由模板（`openweir/subconv`）、中国大陆列表（每周）以及规则需要时的 GeoIP/GeoSite 数据。从 GitHub 下载时可能经过应用设置里列出的下载镜像，镜像会看到要下载的地址；每个文件都会校验哈希。
-- **GitHub**：下载代理内核（首次安装时，以及你打开版本页时），以及检查应用自身的更新（只在你点 **检查更新** 时）。
-- **Cloudflare**（`www.cloudflare.com/cdn-cgi/trace`）：经代理查询，在页面打开期间显示出口 IP 和国家。
+- **订阅服务器**：你添加的链接，请求带 User-Agent `clash`。自动更新默认关闭；开启后每 6 小时更新一次，间隔可以修改。登录后还有 **你的服务商**，请求带 User-Agent `OpenWeir/<版本> (OpenWrt)` 和登录令牌。
+- **jsDelivr 和 GitHub**，或上面列出的它们的镜像：下载路由模板（`openweir/subconv`，每 6 小时）、中国大陆列表（每周），以及规则需要时的规则集和 GeoIP/GeoSite 数据。每个文件都先校验再使用。
+- **GitHub**（`api.github.com`、`github.com`）或其镜像 `gh-proxy.com`：首次安装时下载代理内核，以及更新内核和应用（只在你点 **检查更新** 时）。
+- **Cloudflare 和 ip-api.com**：在页面打开期间显示路由器的位置，至多每分钟查询一次。代理未运行时，路由器直接向两者查询，它们会看到路由器的 IP 地址。代理运行时只向 Cloudflare 查询，按你的分流规则发出，它看到的是流量离开时的地址。
+- **Cloudflare 和 ip-api.com** 还用来查询服务器的出口所在地，不论页面是否打开。这些请求经服务器发出，与上面表格里的说明相同。
 - **Google**（`www.gstatic.com`）：经每台服务器测延迟；运行检查时还会访问几个常见网站（百度、网易云音乐、Google、YouTube、GitHub）。
-- **服务商列表**：打开登录页时从 GitHub 下载。服务商标志由你的浏览器加载，不经过路由器。
+- **服务商列表**：页面上有服务商登录入口时，从 jsDelivr 或 GitHub 下载。服务商标志和地区旗帜由你的浏览器加载，不经过路由器。
 - **WARP、VPN Gate、Tailscale、ZeroTier 或 EasyTier**：只在你开启时。
 
-路由器在 `/etc/openweir` 下保存（只有 root 能访问）：订阅链接和服务商登录令牌、WARP 和组网密钥、当前配置和下载的公开文件。每台设备的流量（按设备统计的上下行字节，不含访问目标）保留 26 小时。连接记录只在内存里，服务重启后清空。卸载软件包并运行 `openweird purge` 会删除以上全部内容。
+路由器在 `/etc/openweir` 下保存（只有 root 能访问）：订阅链接和服务商登录令牌、WARP 和组网密钥、当前配置、查到的服务器出口地址、国家和城市、后台任务的名称和结果，以及下载的公开文件。每台设备的流量（按 MAC 地址统计的上下行字节，不含访问目标）保留 26 小时。
+
+路由器上默认开启连接记录，保留最近 512 条连接（设备地址、目标、规则、出口、流量和时间），你可以随时清空，或关闭 **记录连接**。日志最多保留 512 条事件。两者都只在内存里，服务重启后清空，不会上传；诊断文件只在你导出时生成。
+
+卸载软件包会保留这些文件，供下次安装使用。要全部删除，请先卸载软件包，再删除 `/etc/openweir` 文件夹和设置文件 `/etc/config/openweir`。
 
 ## 权限
 
 - **VPN 配置**：用于运行隧道，系统会询问你一次。
-- **相机**：只在你扫描二维码导入订阅或服务器时使用。
-- **照片**：从图片识别二维码使用系统选择器，应用只能拿到你选中的那张图片。
+- **相机**（iPhone 和 iPad）：只在你扫描二维码导入订阅或服务器时使用。
+- **照片**（iPhone 和 iPad）：从图片识别二维码使用系统选择器，应用只能拿到你选中的那张图片。
+- **通知**（Mac、Windows 和 Linux）：应用在后台时，连接失败会通知你，可以在设置里关闭。在 Android 上，如果你在系统设置里允许，VPN 会用通知显示状态和连接中断。
+- **已安装的应用**（Android）：应用会读取你能打开的应用列表，供你选择哪些应用使用 VPN。列表只留在你的设备上。
+- **安装更新**（Android）：只在你安装由应用下载的更新时使用。
 
-应用不会请求定位、通讯录或通知权限。
+应用不会请求定位或通讯录权限；在 iPhone 和 iPad 上也不会请求通知权限。
 
 ## 儿童
 
