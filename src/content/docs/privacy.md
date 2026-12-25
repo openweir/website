@@ -97,8 +97,8 @@ Removing the package keeps the files for the next installation. To delete everyt
 ## Permissions
 
 - **VPN configuration**, to run the tunnel. The system asks you once.
-- **Camera** (iPhone and iPad), only when you scan a QR code to import a subscription or server.
-- **Photos** (iPhone and iPad): picking a picture with a QR code uses the system picker, which gives the app only the picture you choose.
+- **Camera** (iPhone, iPad and Android), only when you scan a QR code to import a subscription or server.
+- **Photos** (iPhone, iPad and Android): picking a picture with a QR code uses the system picker, which gives the app only the picture you choose.
 - **Notifications** (Mac, Windows and Linux), to tell you when a connection fails while the app is in the background. You can turn this off in settings. On Android the VPN shows its status and lost connections as notifications, if you allow them in the system settings.
 - **Installed apps** (Android): the app reads the list of apps you can open so you can choose which ones use the VPN. The list stays on your device.
 - **Installing updates** (Android), only when you install an update downloaded by the app.
