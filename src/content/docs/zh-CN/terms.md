@@ -4,7 +4,7 @@ title: 使用条款
 description: 使用 OpenWeir 应用和网站的条款。
 ---
 
-**2026 年 12 月 15 日起生效。**
+**2026 年 12 月 25 日起生效。**
 
 本条款适用于 OpenWeir 应用和 openweir.org。在 OpenWeir 上运营服务的服务商，对其服务有自己的条款；OpenWeir 面板的授权另有协议。
 
@@ -30,7 +30,7 @@ OpenWeir 应用是网络工具。它把你的设备连接到你添加的订阅�
 
 ## 第三方服务
 
-部分功能使用其他公司运营的服务，比如 Apple iCloud、Google Drive、Cloudflare WARP、VPN Gate 或 Tailscale。使用时适用它们自己的条款和隐私政策。[隐私政策](/zh-CN/privacy/)列出了每一项会收到什么。
+部分功能使用其他公司运营的服务，比如 Apple iCloud、Cloudflare WARP、VPN Gate 或 Tailscale。使用时适用它们自己的条款和隐私政策。[隐私政策](/zh-CN/privacy/)列出了每一项会收到什么。
 
 ## 可用性与变更
 

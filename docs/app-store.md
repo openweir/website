@@ -16,10 +16,9 @@ The app should link only to these three pages and /terms/, never to /pricing/ or
 
 **Data Not Collected.** The developer does not receive any data from the app: there is no OpenWeir account, no analytics, no advertising, no crash reporting and no tracking.
 
-Requests the app makes to third parties for its own features are described in the privacy policy. Two need a decision before submission:
+Requests the app makes to third parties for its own features are described in the privacy policy. One needs a decision before submission:
 
-- **freeipapi.com**: at launch and while disconnected, the app sends a request from the device to look up the approximate location of its IP address for the home map. Nothing is retained by the app; check freeipapi.com's terms, or remove the lookup, if you want to be certain the label stays "Data Not Collected".
-- **Cloudflare WARP** registration is made directly from the device on iOS.
+- **Cloudflare and ip-api.com**: at launch and after disconnecting, the app asks both from the device for the approximate location of its IP address, for the home page. ip-api.com is asked over plain HTTP. The replies stay in memory; check ip-api.com's terms, or remove the lookup, if you want to be certain the label stays "Data Not Collected".
 
 ## Review notes (draft)
 

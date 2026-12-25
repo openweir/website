@@ -198,7 +198,7 @@ const en: Products = {
         items: [
           { title: 'Menu bar and tray', text: 'Connect, switch mode and see the status without opening the window.' },
           { title: 'A system service', text: 'The tunnel runs as a system service, so it reconnects after a restart.' },
-          { title: 'Backups', text: 'To iCloud on the Mac, or to Google Drive.' },
+          { title: 'Backups', text: 'To iCloud on the Mac, or to a file on any system.' },
           { title: 'Updates', text: 'Checked automatically and verified before installing; you can turn the check off.' },
         ],
       },
@@ -406,7 +406,7 @@ const zh: Products = {
         items: [
           { title: '菜单栏与托盘', text: '不打开窗口也能连接、切换模式、查看状态。' },
           { title: '系统服务', text: '隧道作为系统服务运行，重启后自动恢复连接。' },
-          { title: '备份', text: 'Mac 上可备份到 iCloud，也可以备份到 Google Drive。' },
+          { title: '备份', text: 'Mac 上可备份到 iCloud，各系统都可以备份到文件。' },
           { title: '更新', text: '自动检查，安装前校验；检查可以关闭。' },
         ],
       },

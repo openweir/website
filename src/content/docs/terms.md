@@ -3,7 +3,7 @@ title: Terms of use
 description: The terms for using the OpenWeir apps and website.
 ---
 
-**Effective 15 December 2026.**
+**Effective 25 December 2026.**
 
 These terms apply to the OpenWeir apps and to openweir.org. Providers who run their own service on OpenWeir have their own terms for that service, and the OpenWeir panel licence is covered by a separate agreement.
 
@@ -29,7 +29,7 @@ The apps contain no purchases. Plans, renewals and payments are between you and 
 
 ## Third-party services
 
-Some features use services run by others, such as Apple iCloud, Google Drive, Cloudflare WARP, VPN Gate or Tailscale. Their own terms and privacy policies apply when you use them. The [privacy policy](/privacy/) lists what each one receives.
+Some features use services run by others, such as Apple iCloud, Cloudflare WARP, VPN Gate or Tailscale. Their own terms and privacy policies apply when you use them. The [privacy policy](/privacy/) lists what each one receives.
 
 ## Availability and changes
 

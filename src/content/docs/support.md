@@ -36,7 +36,7 @@ On your provider's website. The app does not sell anything; the account page ope
 
 ### How do I delete my data?
 
-Delete the app. Everything it keeps is stored on your device and is removed with it. Backups you made to iCloud, Google Drive or files stay where you put them until you delete them. See the [privacy policy](/privacy/).
+The app keeps its data on your device. On iPhone, iPad and Android, deleting the app deletes it; sign out of your providers first, because iOS and iPadOS may keep the app's keychain items. On Mac, Windows and Linux, uninstalling the app leaves its folders and saved credentials on the computer until you delete them. Backups you made to iCloud or files stay where you put them until you delete them. See the [privacy policy](/privacy/).
 
 ## Status of the apps
 
